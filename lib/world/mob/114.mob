@@ -1,0 +1,181 @@
+#11400
+#n trader~
+#n~
+A trader sits by the campfire. (list)
+~
+75 175 abdvIL 0 3
+0 3 0 4 -1 -1
+D
+   The sun-worn trader sits on a small, intricately decorated mat. The
+clothing, too, is unusual for these parts.
+Commands: list, list id, buy
+~
+F 11400
+T 11402
+T 11400
+T 11404
+T 11405
+S
+#11401
+terrier dog little~
+the terrier~
+A little terrier follows you with its eyes.
+~
+75 175 abdjL c 2
+0 0 14 9 -1 -1
+D
+   The scruffy white dog sits upright, with its ears twitching at every sound.
+Its paws are brown with dirt, but the dog is otherwise clean and well-groomed.
+Around its neck, it bears a red leather collar with brass spikes all the way
+around.
+~
+F 11400
+I 0 3012 100.00 1  # BUTCHER: fillet of raw meat
+I 1 1351 100.00 1  # SKIN: large skin
+M
+0
+$n twitches an ear to the side.~
+M
+0
+$n stares at you.~
+M
+0
+$n paws at the ground.~
+M
+0
+$n circles the campfire then sits back down.~
+M
+0
+$n sniffs at the air.~
+M
+0
+$n sniffs at the ground.~
+M
+0
+$n trots over and pees on a small bush.~
+T 11401
+S
+#11403
+guard mercenary~
+the mercenary guard~
+A mercenary guard stands near the vault.
+~
+75 175 abdoptuvAI 0 3
+0 3 0 1 -1 -1
+D
+The guard is dressed as a foreigner and doesn't seem to speak.
+~
+T 250
+S
+#11404
+#n wandering trader~
+Trader #n~
+A wandering trader is standing here. (list)
+~
+75 175 advIL 0 3
+0 1 102 1 -1 -1
+D
+   The trader is bundled up for protection against the sun and elements. A
+large pack and a handcart hold all the merchant's wares.
+Commands: list, list id, buy
+~
+F 11400
+T 11402
+T 11404
+T 11405
+S
+#11405
+#n banker~
+#n the banker~
+#n stands at the counting bench.
+~
+75 175 abdqvI 0 3
+0 2 0 5 -1 -1
+D
+The banker is dressed in fine silks.
+~
+S
+#11406
+#n gemcutter cutter~
+#n the Gemcutter~
+#n the Gemcutter stands at one of the workbenches.
+~
+20 50 bdqvI 0 3
+0 2 0 15 -1 -1
+D
+The old gemcutter is hard at work.
+~
+S
+#11410
+bodyguard guard merchant's merchants~
+the merchant's bodyguard~
+The merchant's bodyguard stands nearby.
+~
+75 175 abdopvyI cm 3
+1 0 0 5 -1 -1
+D
+He stands off to one side and picks at his fingernails with a dagger.
+~
+F 11400
+S
+#11415
+#n wandering trader~
+a wandering trader~
+A wandering trader is standing here, pack laden. (list)
+~
+50 100 adovI 0 3
+0 0 102 5 -1 -1
+D
+   The sun-worn trader is bundled in layers of thin cloth and burdened by a
+hefty pack full of goods to sell.
+Commands: list, list id, buy
+~
+F 11400
+T 11402
+_
+This is the city-spawning version.
+~
+S
+#11448
+terrier loyal~
+a loyal terrier~
+A loyal terrier sits to one side.
+~
+1 1 bdoD dmn 1
+0 0 71 9 -1 -1
+D
+   The little white dog wags its tail as it sits, tongue lolling out, watching
+everything that moves.
+~
+M
+15
+A loyal terrier is doggie-paddling.~
+M
+0
+$n cocks $s head.~
+M
+0
+$n watches a bug fly by.~
+M
+0
+$n pants happily with $s tongue out.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+S
+$

@@ -1,0 +1,49 @@
+#11411
+mushrooms~
+A Shady Mushroom Plot~
+37 j ch
+0 100 0 100
+D0
+.&W.&?.&W.~
+&T~
+D0
+&W.&?.&W.&?.~
+&T~
+D0
+...&W.~
+&T~
+D0
+..&W.&?.~
+&T~
+D0
+.&W.&?..~
+&T~
+D0
+&W.&?...~
+&T~
+I 6 11412 100.00 25  # FORAGE: tasty mushroom
+I 8 11411 20.00 2 H  # HARVEST: basket of fresh mushrooms
+I 8 11411 20.00 3 H  # HARVEST: basket of fresh mushrooms
+I 8 11411 20.00 4 H  # HARVEST: basket of fresh mushrooms
+I 8 11411 20.00 5 H  # HARVEST: basket of fresh mushrooms
+I 8 11411 20.00 6 H  # HARVEST: basket of fresh mushrooms
+I 8 131 20.00 1 S  # HARVEST: green sapling
+I 8 131 20.00 2 S  # HARVEST: green sapling
+I 8 131 20.00 3 S  # HARVEST: green sapling
+I 8 131 20.00 4 S  # HARVEST: green sapling
+I 8 131 20.00 5 S  # HARVEST: green sapling
+U
+0
+Mushrooms poke up from the soil and spread their caps.~
+X
+crop field plants around mushrooms fungus fungi mounds~
+   Mushrooms poke up from damp mounds of dirt and compost. The mounds are
+arranged in neat rows, each shaded by small saplings to keep them from drying
+out.
+~
+X
+saplings shade shady~
+Small saplings cover the delicate mounds where the mushrooms grow.
+~
+S
+$

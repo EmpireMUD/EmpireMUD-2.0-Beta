@@ -1,0 +1,41 @@
+#11400
+Wandering Traders~
+Paul Clarke~
+   A web of wandering traders stretches across the lands of the worlds,
+bringing goods from afar at a reasonable price. Seek out these traders to and
+learn to build tall homes inspired by the towers of Bologna. Sail a golden
+fluyt like the Dutch merchants from the Age of Sail. Purchase unique buildings,
+rings, weapons, and more!
+~
+11400 11499 75-175
+30 0 dgp 0
+L
+6 0
+150 -1 -1 -1
+-1 0 0
+L
+5 0
+7200 -1 -1 -1
+-1 0 0
+L
+2 ac
+0 11400 11400 -1
+-1 0 0
+L
+2 ac
+20 11400 11400 -1
+-1 0 0
+L
+2 ac
+200 11400 11400 -1
+-1 0 0
+L
+2 ac
+9 11400 11400 -1
+-1 0 0
+L
+2 ac
+4 11400 11400 -1
+-1 0 0
+S
+$
