@@ -148,7 +148,7 @@ an iridescent blue iris~
 An iridescent iris is growing here.~
 The iridescent flower can be used in certain crafts and enchantments.
 ~
-3 l a 0 0 8
+3 l a 0 0 9
 0 0 0
 0 0
 C
@@ -159,6 +159,8 @@ This gem is an uncommon crafting material.~
 O+ 1 6600
 R
 4 5164 0
+R
+4 11406 0
 S
 #1210
 jar whitegrass distilled herbs~

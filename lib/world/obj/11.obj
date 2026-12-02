@@ -235,7 +235,7 @@ A nexus crystal is lying here.~
    The nexus crystal is a small, fiery gem that is used to build certain
 magical buildings.
 ~
-3 0 a 0 0 5
+3 0 a 0 0 6
 0 0 0
 8 0
 C
@@ -245,6 +245,8 @@ M
 These are required to build portals and other magical buildings.~
 R
 4 5164 0
+R
+4 11406 0
 S
 #1116
 staff bloodstaff veined~
