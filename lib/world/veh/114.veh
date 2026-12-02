@@ -19,6 +19,12 @@ E
 campfire fire bonfire~
 A campfire burns in a shallow pit in the ground.
 ~
+E
+mat~
+   There's a mat on the ground near the campfire for the trader to sit upon. 
+It's brightly-colored and intricately woven, unlike anything you've seen
+produced around here.
+~
 L 0 noptu
 P
 2

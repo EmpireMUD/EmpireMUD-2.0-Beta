@@ -146,8 +146,11 @@ end
 ~
 #11405
 Wandering Traders: Mob pre-greet for bodyguard~
-0 C 100 2
+0 C 100 5
+L b 11400
 L b 11410
+L b 11415
+L b 11416
 L v 11400
 ~
 if %actor.is_pc% && !%actor.has_reputation(11400,Disliked)%

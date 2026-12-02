@@ -117,6 +117,9 @@ D
 He stands off to one side and picks at his fingernails with a dagger.
 ~
 F 11400
+_
+Basic bodyguard for the main two traders.
+~
 S
 #11415
 #n wandering trader~
@@ -132,8 +135,24 @@ Commands: list, list id, buy
 ~
 F 11400
 T 11402
+T 11405
 _
 This is the city-spawning version.
+~
+S
+#11416
+bodyguard guard merchant's merchants~
+the merchant's bodyguard~
+The merchant's bodyguard stands nearby.
+~
+50 100 abdopvyI cm 3
+1 0 0 5 -1 -1
+D
+He stands off to one side and picks at his fingernails with a dagger.
+~
+F 11400
+_
+Lower-level bodyguard for merchant 11415
 ~
 S
 #11448
