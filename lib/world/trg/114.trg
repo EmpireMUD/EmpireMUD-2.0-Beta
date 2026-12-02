@@ -150,9 +150,16 @@ Wandering Traders: Mob pre-greet for bodyguard~
 L b 11410
 L v 11400
 ~
-if %actor.is_pc%
-  if !%actor.has_reputation(11400,Disliked)% && !%self.room.people(11410)%
-    %load% mob 11410 ally
+if %actor.is_pc% && !%actor.has_reputation(11400,Disliked)%
+  * which bodyguard
+  if %self.vnum% == 11415
+    set guard 11416
+  else
+    set guard 11410
+  end
+  * check and load guard
+  if !%self.room.people(%guard%)%
+    %load% mob %guard% ally
     if %self.room.players_present%
       %echo% ~%self.room.people% arrives.
     end
