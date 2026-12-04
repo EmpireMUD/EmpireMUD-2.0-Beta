@@ -54,7 +54,7 @@ S
 Merchant Bank~
 The Merchant Bank~
 &0[MB]~
-64 5 R 0
+64 5 lR 0
 0 0 0 11405
 C
 deposit, withdraw, retrieve, store, warehouse~
@@ -88,7 +88,7 @@ door vault~
 keeps behind it...
 ~
 F
-D
+DK
 I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
 M
 11403 100.00 c

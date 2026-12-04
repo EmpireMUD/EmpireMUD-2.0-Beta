@@ -85,7 +85,7 @@ A merchant bank contract has been left here.~
    This contract entitles you to build one (1) merchant bank. This building
 performs the same function as a vault, allowing you to deposit and withdraw
 coins, securely warehouse items, and store and retrieve precious metals.
-Build (one time only): merchantbank
+Build (one time only, in a city): merchantbank
 ~
 3 g a 0 0 3
 0 0 0
@@ -169,7 +169,7 @@ A mushroom billet is lying on the ground.~
    The hardwood billet is damp and partly rotted, but the merchant insisted you
 could plant this to grow a mushroom crop.
 ~
-3 b a 0 0 2
+3 bg a 0 0 3
 0 11411 0
 0 960
 C
