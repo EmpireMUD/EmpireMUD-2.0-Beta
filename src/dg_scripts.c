@@ -6505,12 +6505,24 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig, int typ
 					}
 					else if (!str_cmp(field, "vehicles")) {
 						vehicle_data *temp_veh = NULL;
+						veh_vnum find_vnum = NOTHING;
 						
-						// find first non-extracted vehicle
+						// optional vnum search
+						if (subfield && *subfield && (*subfield == '-' || isdigit(*subfield))) {
+							find_vnum = atoi(subfield);
+						}
+						
+						// find first/matching non-extracted vehicle
 						DL_FOREACH2(ROOM_VEHICLES(r), temp_veh, next_in_room) {
-							if (!VEH_IS_EXTRACTED(temp_veh)) {
-								break;
+							if (VEH_IS_EXTRACTED(temp_veh)) {
+								continue;	// skip
 							}
+							if (find_vnum != NOTHING && VEH_VNUM(temp_veh) != find_vnum) {
+								continue;	// no match
+							}
+							
+							// found!
+							break;
 						}
 						
 						if (temp_veh) {
