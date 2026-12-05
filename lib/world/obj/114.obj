@@ -909,7 +909,7 @@ the itinerant craftsman's toolkit~
 A craftsman's toolkit is lying here.~
    The leather satchel unclasps and folds open to reveal a backstrap loom, a
 striking antler, a sharp knife, a full set of needles, and some rather
-intricate bobbins. Everything you need to craft on the road.
+intricate bobbins.
 ~
 3 emo ao efgm 0 8
 0 0 0
@@ -1144,6 +1144,9 @@ doesn't necessarily seem to point north. An inscription under the lid reads,
 that if you follow the compass to the trader camp and buy an item, the merchant
 will refund you the price of this compass.
    You can 'use' the compass to see which way it's pointing.
+   Long ago, a clever merchant paid a wizard a small fortune to enchant a stack
+of brass needles to always point to her shop, and each of these needles brought
+a fortune in kind.
 ~
 3 p a 0 0 3
 0 0 0

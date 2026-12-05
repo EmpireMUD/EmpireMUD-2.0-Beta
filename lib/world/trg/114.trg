@@ -80,9 +80,11 @@ done
 ~
 #11402
 Wandering Traders: Buy trigger to gain reputation or reward~
-0 c 0 2
+0 c 0 4
 L c 11459
 L v 11400
+L y 11401
+L y 11402
 buy~
 return 0
 * price of buying the compass that finds the trader
@@ -111,6 +113,11 @@ if %self.vnum% == 11400
     end
     set obj %obj.next_in_list%
   done
+end
+* start goals
+if %actor.empire%
+  nop %actor.empire.start_progress(11401)%
+  nop %actor.empire.start_progress(11402)%
 end
 ~
 #11403
@@ -185,6 +192,45 @@ if %mob%
   %mod% %mob% lookdesc The sun-worn trader is packing up to leave.
 end
 ~
+#11407
+Wandering Traders: Burning tents is a crime~
+5 c 0 4
+L b 11400
+L b 11401
+L b 11410
+L f 11410
+burn~
+* always return 0
+return 0
+if %actor.veh_target(%arg.argument1%)% != %self%
+  halt
+end
+wait 0
+if %self.is_flagged(ON-FIRE)% && %actor.room% == %self.room%
+  set attacked 0
+  * have bodyguard or dog attack
+  set mob %self.room.people(11410)%
+  if !%mob%
+    set mob %self.room.people(11401)%
+  end
+  if %mob%
+    if !%mob.fighting% && !%mob.disabled%
+      %force% %mob% maggro %actor%
+      set attacked 1
+    end
+  end
+  * and the trader...
+  set trader %self.room.people(11400)%
+  if %trader%
+    * extinguish script
+    attach 11410 %trader.id%
+    * attack
+    if !%attacked% && !%trader.fighting% && !%trader.disabled%
+      %force% %trader% maggro %actor%
+    end
+  end
+end
+~
 #11408
 Wandering Traders: Prevent designate~
 2 c 0 0
@@ -202,6 +248,25 @@ if !%room.up(room)%
   %door% %room% up add 11409
 end
 detach 11409 %room.id%
+~
+#11410
+Wandering Traders: Extinguish the tent~
+0 ab 90 2
+L f 11410
+L r 11400
+~
+if %self.fighting% || %self.disabled%
+  halt
+end
+*
+set tent %self.room.vehicles(11400)%
+if %tent% && %tent.is_flagged(ON-FIRE)%
+  %echo% ~%self% puts out the fire on the tent with a small charm from ^%self% pocket.
+  nop %tent.extinguish%
+else
+  * no trouble
+  detach 11410 %self.id%
+end
 ~
 #11421
 Wandering Traders: Learn design folio~

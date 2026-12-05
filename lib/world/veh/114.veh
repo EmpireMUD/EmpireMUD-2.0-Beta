@@ -8,7 +8,7 @@ sleeping mats inside.
 Commands: cook, trade
 ~
 &C&u/&0&P][&C&u\&0~
-hvwFKQ 19 8 0 0 CG 0 0 1 0 -1 0
+huvwFKQ 19 8 0 0 CG 0 0 1 0 -1 0
 B0
 &C&u/\&0~
 B1
@@ -21,14 +21,17 @@ A campfire burns in a shallow pit in the ground.
 ~
 E
 mat~
-   There's a mat on the ground near the campfire for the trader to sit upon. 
+   There's a mat on the ground near the campfire for the trader to sit upon.
 It's brightly-colored and intricately woven, unlike anything you've seen
 produced around here.
 ~
 L 0 noptu
 P
 2
+R
+1002 1 5 0
 T 11406
+T 11407
 S
 #11401
 forge earthen forge anvil~
