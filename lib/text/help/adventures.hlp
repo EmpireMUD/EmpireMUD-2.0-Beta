@@ -1192,7 +1192,8 @@ weapons, and more!
 This adventure has three different shops: the trader who sits at the tent (with
 the most items), the trader who wanders away from the tent (who sells most of
 the items), and the trader who spawns in your cities (who has the smallest set
-of items for sale).
+of items for sale). All three types of trader will buy basic resources from you
+('sell <item | all>').
 
 The 'contract' items can only be built one time per purchase. The mushroom crop
 can also only be planted on one tile per purchase; your empire doesn't know how
