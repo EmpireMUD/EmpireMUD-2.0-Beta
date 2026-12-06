@@ -16,6 +16,11 @@ L r 11408
 L r 11409
 L r 11410
 ~
+* remove inside portal
+set portal %self.room.contents(11400)%
+if %portal%
+  %purge% %portal%
+end
 * relocate
 if !%instance.location%
   halt
