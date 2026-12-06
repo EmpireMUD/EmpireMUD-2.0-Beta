@@ -87,6 +87,14 @@ door vault~
    The vault door is far too heavy to open discreetly. Imagine what the bank
 keeps behind it...
 ~
+E
+trim~
+The wooden trim has many delicate details as every inch of it has been carved.
+~
+E
+details~
+The details are quite delicate.
+~
 F
 DK
 I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
@@ -138,6 +146,14 @@ windows~
    The windows let in some light. It's also nice to be able to look out
 occasionally.
 ~
+E
+trim wooden~
+The wooden trim is carved with many delicate details.
+~
+E
+details~
+The details are quite delicate.
+~
 I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
 R
 6000 1 1 0
@@ -156,6 +172,30 @@ wood accents. Glass transoms top the tall doors to bring ample light into the
 room. Fashionable window treatments help keep the home warm in the winter and
 cool in the summer.
 ~
+E
+railings~
+The railings are carved with elegant finishes.
+~
+E
+elegant finishes~
+The finishes are quite elegant.
+~
+E
+doors~
+The doors are all carved with intricate reliefs.
+~
+E
+intricate reliefs~
+The reliefs are quite intricate.
+~
+E
+details~
+The details are quite delicate.
+~
+E
+trim~
+The trim is carved with many delicate details.
+~
 I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
 R
 6000 1 1 0
@@ -173,6 +213,30 @@ D
    The base of the tower is a large, square room with thick stone walls. A
 staircase follows the wall, winding its way upward to rooms with a loftier
 view. The interior is embellished with carved wood, finely stained.
+~
+E
+railings~
+The railings are carved with many elegant finishes.
+~
+E
+doors~
+The doors are carved with intricate reliefs.
+~
+E
+trim wooden~
+All of the wooden trim is carved with countless delicate details.
+~
+E
+elegant finishes~
+The finishes are all quite elegant.
+~
+E
+intricate reliefs~
+The reliefs are all very intricate.
+~
+E
+delicate details~
+All the details are quite delicate.
 ~
 H 0 1
 I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
@@ -209,6 +273,30 @@ E
 windows~
 Each wall has a tall window beside the stairs.
 ~
+E
+railings~
+The railings are carved with many elegant finishes.
+~
+E
+doors~
+The doors are carved with intricate reliefs.
+~
+E
+elegant finishes~
+The finishes are all quite elegant.
+~
+E
+intricate reliefs~
+The reliefs are all very intricate.
+~
+E
+delicate details~
+All the details are quite delicate.
+~
+E
+trim~
+All of the wooden trim is carved with countless delicate details.
+~
 S
 #11458
 On Deck~
@@ -220,6 +308,14 @@ C
 sail~
 D
 You're on deck, looking out over this side of the golden fluyt.
+~
+E
+railings~
+The railings are carved with many elegant finishes.
+~
+E
+elegant finishes~
+The finishes are all quite elegant.
 ~
 M
 255 20.00 c

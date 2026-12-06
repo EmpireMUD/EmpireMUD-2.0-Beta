@@ -160,7 +160,12 @@ L b 11415
 L b 11416
 L v 11400
 ~
-if %actor.is_pc% && !%actor.has_reputation(11400,Disliked)%
+if %actor.is_npc% && %self.vnum% == 11400
+  if !%actor.leader% && !%actor.mob_flagged(HUMAN)%
+    * deny
+    return 0
+  end
+elseif %actor.is_pc% && !%actor.has_reputation(11400,Disliked)%
   * which bodyguard
   if %self.vnum% == 11415
     set guard 11416
@@ -266,6 +271,108 @@ if %tent% && %tent.is_flagged(ON-FIRE)%
 else
   * no trouble
   detach 11410 %self.id%
+end
+~
+#11411
+Wandering Traders: Sell items to traders~
+0 c 0 19
+L b 11400
+L b 11404
+L b 11415
+L v 11400
+L w 6000
+L w 6015
+L w 6025
+L w 6050
+L w 6075
+L w 6090
+L w 6320
+L w 6400
+L w 6520
+L w 6540
+L w 6560
+L w 6600
+L w 6700
+L w 6800
+L w 6880
+sell~
+* usage: sell <item | all>
+set component_list 6000,6015,6025,6050,6075,6090,6320,6400,6520,6540,6560,6600,6700,6800,6880
+*
+switch %self.vnum%
+  case 11400
+    * seated trader
+    set max 1000
+    set price 10
+  break
+  case 11404
+    * wandering trader
+    set max 500
+    set price 10
+  break
+  case 11415
+    * spawned trader
+    set max 50
+    set price 5
+  break
+done
+*
+if !%arg%
+  %send% %actor% Sell what?
+elseif !%actor.has_reputation(11400,Neutral)%
+  * low rep
+  %send% %actor% ~%self% isn't interested in buying anything from you.
+elseif %self.var(spent,0)% >= %max%
+  %send% %actor% ~%self% apologizes and explains that &%self% isn't buying anything else right now.
+elseif %arg% == all
+  * sell any/all
+  set spent %self.var(spent,0)%
+  set sold 0
+  set kept 0
+  set obj %actor.inventory%
+  while %obj% && (%spent% + %sold% * %price%) < %max%
+    set next_obj %obj.next_in_list%
+    if %obj.is_component(%component_list%)%
+      if %obj.is_flagged(*KEEP)%
+        set kept 1
+      else
+        %send% %actor% # You sell @%obj% to ~%self% for %price% miscellaneous coins.
+        %echoaround% %actor% # ~%actor% sells @%obj% to ~%self% for %price% miscellaneous coins.
+        nop %actor.give_coins(%price%)%
+        %purge% %obj%
+        eval sold %sold% + 1
+      end
+    end
+    set obj %next_obj%
+  done
+  *
+  eval spent %self.var(spent,0)% + (%price% * %sold%)
+  remote spent %self.id%
+  *
+  if %sold% > 1
+    %send% %actor% # You sold %sold% items.
+  elseif %sold% == 1
+    %send% %actor% # You sold 1 item.
+  else
+    %send% %actor% You didn't have anything to sell.
+  end
+else
+  * sell 1
+  set obj %actor.obj_target_inv(%arg.argument1%)%
+  if !%obj%
+    %send% %actor% You don't seem to have %arg.ana% %arg.argument1%.
+  elseif %obj.is_flagged(*KEEP)%
+    %send% %actor% You can't sell an object with a (keep) flag.
+  elseif !%obj.is_component(%component_list%)%
+    %send% %actor% ~%self% doesn't want to buy @%obj%.
+  else
+    %send% %actor% You sell @%obj% to ~%self% for %price% miscellaneous coins.
+    %echoaround% %actor% ~%actor% sells @%obj% to ~%self% for %price% miscellaneous coins.
+    nop %actor.give_coins(%price%)%
+    eval spent %self.var(spent,0)% + %price%
+    remote spent %self.id%
+    %purge% %obj%
+  end
 end
 ~
 #11421
