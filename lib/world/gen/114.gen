@@ -1,0 +1,52 @@
+#11407
+carve railings~
+2 0
+0 0 0 0
+T0
+You carve the wooden railings with elegant finishes.~
+T1
+$n carves the wooden railings with elegant finishes.~
+T2
+You carve the wooden railings for $V with elegant finishes.~
+T3
+$n carves the wooden railings for $V with elegant finishes.~
+T4
+You carve the wooden railings for $V with elegant finishes.~
+T5
+$n carves the wooden railings for $V with elegant finishes.~
+S
+#11408
+carve doors~
+2 0
+0 0 0 0
+T0
+You carve the wooden doors with intricate reliefs.~
+T1
+$n carves the wooden doors with intricate reliefs.~
+T2
+You carve the wooden doors for $V with intricate reliefs.~
+T3
+$n carves the wooden doors for $V with intricate reliefs.~
+T4
+You carve the wooden doors for $V with intricate reliefs.~
+T5
+$n carves the wooden doors for $V with intricate reliefs.~
+S
+#11409
+carve trim~
+2 0
+0 0 0 0
+T0
+You carve the wooden trim with delicate details.~
+T1
+$n carves the wooden trim with delicate details.~
+T2
+You carve the wooden trim for $V with delicate details.~
+T3
+$n carves the wooden trim for $V with delicate details.~
+T4
+You carve the wooden trim for $V with delicate details.~
+T5
+$n carves the wooden trim for $V with delicate details.~
+S
+$

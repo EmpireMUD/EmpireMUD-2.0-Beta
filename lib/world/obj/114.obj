@@ -1,0 +1,1164 @@
+#11400
+traderportal portal~
+the trader portal~
+The trader portal is here.~
+This item will purge itself.
+~
+8 0 0 0 0 2
+-1 0 0
+10 0
+S
+#11401
+pastry honeyed~
+a honeyed pastry with fruit and nuts~
+A honeyed pastry has fallen on the ground.~
+   The delicate pastry is filled with minced dates, raisins, almonds, and
+pistachios. It's all held together with a sticky honey glaze that poses a
+constant threat to your possessions. Better eat it up quickly.
+~
+6 m a 0 0 2
+48 0 0
+0 0
+A
+11 3 0
+A
+6 2 0
+C
+100 100
+E
+fruit nuts dates raisins almonds pistachios~
+The honeyed pastry is full of minced fruit and nuts.
+~
+M
+4
+You eat the sticky, nutty pastry, and lick your fingers clean.~
+M
+5
+$n eats $p, and licks $s fingers clean.~
+S
+#11402
+flask pilgrim~
+a pilgrim flask~
+A pilgrim flask is lying here.~
+   The leather flask is round and flat, with two handles at the top so it can
+be fastened to a pack.
+~
+5 p a 0 0 4
+168 168 0
+7 0
+C
+100 100
+S
+#11403
+pass sleeping~
+a sleeping pass~
+A sleeping pass is lying here.~
+It's a pass to sleep in the wandering trader's tent for the day.
+~
+3 kpD a 0 0 1
+0 0 0
+0 24
+C
+1 1
+M
+17
+$p expires and you throw it away.~
+M
+18
+$p expires.~
+S
+#11404
+despawner delayed.~
+the delayed despawner~
+The delayed despawner is here.~
+If this is here, the adventure is ticking down.
+~
+3 B 0 0 0 4
+0 0 0
+0 48
+T 9683
+S
+#11405
+contract merchant bank~
+a merchant bank contract~
+A merchant bank contract has been left here.~
+   This contract entitles you to build one (1) merchant bank. This building
+performs the same function as a vault, allowing you to deposit and withdraw
+coins, securely warehouse items, and store and retrieve precious metals.
+Build (one time only, in a city): merchantbank
+~
+3 g a 0 0 3
+0 0 0
+0 0
+C
+75 75
+S
+#11406
+contract gemcutter cutter~
+a gemcutter contract~
+A gemcutter contract is lying here.~
+   This contract entitles you to build one (1) gemcutter. This building allows
+you to store and retrieve gems, similar to a Tower of Sorcery.
+Build (one time only): gemcutter
+~
+3 g a 0 0 4
+0 0 0
+0 0
+C
+75 75
+S
+#11407
+design elegant mansion~
+a design for an elegant mansion~
+The elegant mansion design is on the ground.~
+   It's an architectural diagram showing an elegantly appointed mansion with
+fine wood carvings and elaborate embellishments -- a place you'd be proud to
+call home.
+Learn to build: elegantmansion (requires Architect)
+~
+7 0 a 0 0 2
+11407 0 0
+0 0
+C
+75 75
+S
+#11408
+design square tower~
+a design for a square tower~
+The square tower design is on the ground.~
+   It's an architectural diagram showing how the use of thick block walls
+allows a tower to be built much, much taller. Imagine a city covered in square
+spires!
+Learn to build: squaretower (requires Architect)
+~
+7 0 a 0 0 2
+11408 0 0
+0 0
+C
+75 75
+S
+#11409
+dumplings vushka~
+some vushka dumplings~
+Some vushka dumplings are lying on the ground.~
+   The little dumplings are neatly tucked and perfectly pan-fried. They smell
+of roast mushrooms and sweet onions; your mouth waters as you bring them near.
+~
+6 gmC a 0 0 2
+24 0 0
+7 336
+A
+11 1 0
+A
+6 2 0
+C
+100 100
+M
+4
+You pop some vushka dumplings in your mouth. Yum!~
+M
+5
+$n pops some vushka dumplings in $s mouth.~
+R
+4 5619 0
+S
+#11410
+billet mushroom~
+a mushroom billet~
+A mushroom billet is lying on the ground.~
+   The hardwood billet is damp and partly rotted, but the merchant insisted you
+could plant this to grow a mushroom crop.
+~
+3 bg a 0 0 3
+0 11411 0
+0 960
+C
+1 1
+S
+#11411
+mushrooms basket fresh~
+a basket of fresh mushrooms~
+A basket of mushrooms lies on the ground.~
+   The basket is filled with a variety of fresh mushrooms, from little button
+caps to wrinkled morels, to golden chanterelles.
+~
+6 gC a 0 0 20
+12 0 0
+7 2160
+C
+1 1
+I 15 11412 100.00 4  # SEPARATE: tasty mushroom
+M
+33
+These mushrooms cannot be planted.~
+O+ 1 6111
+R
+4 5215 0
+S
+#11412
+mushroom tasty~
+a tasty mushroom~
+A tasty mushroom has been left behind.~
+This little mushroom would be good to eat.
+~
+6 gC a 0 0 12
+1 0 0
+7 2160
+C
+1 1
+I 14 11411 100.00 4 x  # COMBINE: basket of fresh mushrooms
+O+ 1 6101
+R
+4 5619 0
+S
+#11413
+stick walking elegant~
+an elegant walking stick~
+An elegant walking stick is lying here.~
+   The walking stick is made of fine wood, intricately carved by an expert
+woodworker. It's the perfect height for your grip and will help you traverse
+difficult terrain.
+~
+1 ehmo ao 0 0 2
+0 1 5
+0 0
+A
+11 5 0
+A
+6 2 0
+C
+75 175
+S
+#11414
+design elegant walking stick~
+the elegant walking stick design~
+The elegant walking stick design is on the ground.~
+   You unroll the design to find that it depicts a walking stick with fine,
+intricate carvings. Gems set into the shaft are said to enable effortless treks
+even over great distances.
+Learn to craft: elegant walking stick (requires Exquisite Woodworking)
+~
+7 0 a 0 0 2
+11413 0 0
+0 0
+C
+75 75
+S
+#11415
+shoes walking elegant pair~
+elegant walking shoes~
+A pair of elegant walking shoes are parked nearby.~
+   The shoes are made of common materials but cut in uncommon fashion. They're
+surprisingly comfortable thanks to the novel technique of shaping each shoe for
+a specific foot.
+~
+2 mo ag 0 0 3
+0 0 0
+7 0
+A
+11 1 0
+A
+6 2 0
+C
+75 175
+S
+#11416
+pattern elegant walking shoes~
+the elegant walking shoes pattern~
+The elegant walking shoes pattern is on the ground.~
+   You unroll the pattern to find that it depicts a comfortable and fashionable
+new style of shoe -- exactly the kind a wandering merchant would wear as they
+peddle their wares across the land.
+Learn to sew: elegant walking shoes (requires Dangerous Leathers)
+~
+7 0 a 0 0 2
+11415 0 0
+0 0
+C
+75 75
+S
+#11417
+backpack pack elegant mercantile~
+an elegant mercantile backpack~
+An elegant mercantile backpack lies on the ground.~
+   The backpack has four straps to hold it securely while traveling, enabling a
+wandering trader to carry a large number of items over a great distance. The
+cut of the leather is quite fashionable.
+~
+24 emo ar 0 0 4
+10 0 0
+11 0
+A
+11 1 0
+C
+75 175
+S
+#11418
+pattern elegant mercantile backpack~
+the elegant mercantile backpack pattern~
+The elegant mercantile backpack pattern is on the ground.~
+   You unroll the pattern to find that it depicts a many-strapped backpack of
+the sort used by wandering traders. It's elegant, fashionable, and easy to bear
+on long journeys.
+Learn to sew: elegant mercantile backpack (requires Magical Vestments)
+~
+7 0 a 0 0 2
+11417 0 0
+0 0
+C
+75 75
+S
+#11419
+saddle elegant traveling~
+an elegant traveling saddle~
+An elegant traveling saddle is lying here.~
+   The well-crafted leather saddle is brightly colored and fashionably trimmed.
+All the better for people to see you coming to trade.
+~
+2 emo as 0 0 2
+0 0 0
+7 0
+A
+11 3 0
+A
+6 1 0
+C
+75 175
+S
+#11420
+pattern elegant traveling saddle~
+the elegant traveling saddle pattern~
+The elegant traveling saddle pattern is on the ground.~
+   You unroll the pattern to find that it depicts a high-quality saddle of the
+sort that traveling merchants use. Its high fashion design attracts the eye
+from a distance while its padded seat ensure days on the road don't leave you
+saddle sore.
+Learn to sew: elegant traveling saddle (requires Dangerous Leathers)
+~
+7 0 a 0 0 2
+11419 0 0
+0 0
+C
+75 75
+S
+#11421
+folio tank weapon designs~
+a folio of tank weapon designs~
+A folio of tank weapon designs is lying here.~
+   It's a short treatise written by a traveling merchant regarding designs for
+weapons found in distant lands. This particular folio addresses weapons for the
+tank role -- ones that will keep enemies at bay. It teaches the following
+crafts:
+  long qiang (jab, forge, requires Deadly Weapons)
+  heavy knobkerrie (pound, forge, requires Deadly Weapons)
+  ruan tiebian (whip, sew, requires Deadly Weapons)
+  retiarius net (net lash, sew, requires Deadly Weapons)
+~
+3 g a 0 0 4
+0 0 0
+0 0
+C
+75 75
+T 11421
+S
+#11422
+folio melee weapon designs~
+a folio of melee weapon designs~
+A folio of melee weapon designs is lying here.~
+   It's a set of sketches drawn by a traveling merchant depicting weapon
+designs from distant lands. This heavy folio shows weapons for the melee DPS
+role -- ones that will punish enemies with heavy physical damage. It teaches
+the following crafts:
+   lacquered katana (slash, forge, one-handed, requires Deadly Weapons)
+   piercing katar (stab, forge, one-handed, requires Deadly Weapons)
+   iron leopard claw (claw, forge, one-handed, requires Deadly Weapons)
+   hardwood olisi (pound, forge, one-handed, requires Deadly Weapons)
+   nocturnium macuahuitl (slash, forge, two-handed, requires Deadly Weapons)
+   chui gourd hammer (hammer, forge, two-handed, requires Deadly Weapons)
+~
+3 g a 0 0 5
+0 0 0
+0 0
+C
+75 75
+T 11421
+S
+#11423
+folio caster weapon designs~
+a folio of caster weapon designs~
+A folio of caster weapon designs is lying here.~
+   It's a book, written by a traveling merchant, showing spells for binding
+powerful magical weapons, particularly for the caster DPS role. These weapons
+are capable of devastating magic to punish one's enemies. It teaches the
+following crafts:
+   black pearl lantern (magic water, craft, requires Powerful Staves)
+   thunder axe staff (lightning staff, craft, requires Powerful Staves)
+   death danda (agony staff, craft, requires Powerful Staves)
+   uplifted feather (magic light, craft, requires Powerful Staves)
+~
+3 g a 0 0 5
+0 0 0
+0 0
+C
+75 75
+T 11421
+S
+#11424
+folio healer weapon designs~
+a folio of healer weapon designs~
+A folio of healer weapon designs is lying here.~
+   It's a folded leaf of paper with notes from a traveling merchant. This folio
+depicts weapons for the healer role -- ones that boost the magicks used to
+restore and uplift. It teaches the following crafts:
+   jade meridian disk (mana blast, craft, requires Powerful Staves)
+   simurgh feather wand (magic fire, craft, requires Powerful Staves)
+   flint brand scepter (burn staff, craft, requires Powerful Staves)
+   thunderclap drum (magic shock, craft, requires Powerful Staves)
+~
+3 g a 0 0 6
+0 0 0
+0 0
+C
+75 75
+T 11421
+S
+#11425
+folio quality tool designs~
+a folio of quality tool designs~
+A folio of quality tool designs is lying here.~
+   It's a lost page from a catalogue of tools, written by a traveling merchant
+to record interesting designs from afar. These spectacular weapons will grant
++1 Greatness when forged by a master. It teaches the following crafts:
+   kiri-ono axe (slice, forge, requires Deadly Weapons)
+   sonbe pick (pick, forge, requires Deadly Weapons)
+   tumi knife (stab, forge, Deadly Weapons)
+~
+3 g a 0 0 7
+0 0 0
+0 0
+C
+75 75
+T 11421
+S
+#11426
+qiang long~
+a long qiang~
+A long qiang sticks up from the ground.~
+   It's a three-pointed spear with a long wooden shaft. The central spike is
+long and straight, while the two side-blades are recurved crescents, like
+vicious hooks. The shaft is painted in crimson.
+~
+1 emo an b 0 5
+0 6 3
+2 0
+A
+2 1 0
+A
+18 2 0
+C
+75 175
+M
+15
+You sweep your qiang through the water and catch $p on the recurved side-blade!~
+M
+16
+$n sweeps $s qiang through the water and catches $p on the recurved side-blade!~
+M
+15
+You thrust your qiang into the water and spear $p on the end!~
+M
+16
+$n jabs $s qiang into the water and spears $p on the end!~
+S
+#11427
+knobkerrie heavy~
+a heavy knobkerrie~
+A heavy knobkerrie lies on the ground.~
+   It's a well-crafted club with a thin handle and a spherical wooden head.
+The length of the handle helps the head strike with deadly force.
+~
+1 emo an 0 0 7
+0 9 5
+0 0
+A
+2 1 0
+A
+18 2 0
+A
+13 1 0
+C
+75 175
+S
+#11428
+tiebian ruan~
+a ruan tiebian~
+A ruan tiebian is coiled on the ground.~
+   Like an iron serpent, the ruan tiebian lashes out through the air almost
+effortlessly. It's a soft iron whip with six large segments -- the last of
+which is weighted -- linked by smaller rings.
+~
+1 mo an 0 0 9
+0 6 7
+2 0
+A
+2 1 0
+A
+18 1 0
+A
+13 1 0
+C
+75 175
+S
+#11429
+net retiarius~
+a retiarius net~
+A retiarius net is lying here.~
+   The net is weighted along the outer margin to allow you to cast it precisely
+or lash out with a surprise strike. These were once used by gladiators who
+performed in the guise of fishermen, in the arenas of old.
+~
+1 emo an 0 0 8
+0 6 38
+2 0
+A
+2 1 0
+A
+13 2 0
+C
+75 175
+S
+#11430
+katana lacquered~
+a lacquered katana~
+A lacquered katana rests on the ground.~
+   The elegantly lacquered wooden scabbard is decorated with brass and copper
+flowers. But the sword itself is the true prize: long, gently curved, with a
+one-sided blade sharp enough and slender enough to sever bone.
+~
+1 emo ano 0 0 10
+0 8 1
+2 0
+A
+1 1 0
+A
+21 1 0
+C
+75 175
+S
+#11431
+katar piercing~
+a piercing katar~
+A katar is stabbed into the ground.~
+   This distinctive style of push dagger has an H-shaped horizontal hand grip,
+putting the blade just above your knuckles and allowing for a powerful
+whole-arm thrust.
+~
+1 mo ano 0 0 11
+0 6 4
+2 0
+A
+1 1 0
+A
+21 3 0
+C
+75 175
+S
+#11432
+claw iron leopard~
+an iron leopard claw~
+An iron leopard claw lies on the ground.~
+   Called bagh nakh, this is actually a set of six claws, worn on the palm and
+thumb such that you can inflict grievous wounds with an open-handed attack.
+~
+1 mo ano 0 0 12
+0 5 10
+2 0
+A
+1 1 0
+A
+2 1 0
+A
+17 2 0
+A
+21 2 0
+C
+75 175
+S
+#11433
+olisi hardwood wood~
+a hardwood olisi~
+A hardwood olisi is stuck in the ground.~
+   The olisi stick, also called a baston, is made from a dark, straight
+hardwood. It is said that bone will break before a good hardwood olisi will
+break.
+~
+1 imo ano 0 0 12
+0 6 5
+2 0
+A
+1 1 0
+A
+9 1 0
+A
+17 3 0
+C
+75 175
+S
+#11434
+macuahuitl nocturnium~
+a nocturnium macuahuitl~
+A nocturnium macuahuitl is staked in the ground.~
+   The macua is a long, intricately-carved wooden bat with teeth of razor-sharp
+obsidian down two sides. The obsidian is reinforced with delicate nocturnium
+filigree that prevents chipping and embellishes the carved figures on the other
+two sides.
+~
+1 emno an 0 0 15
+0 7 1
+1 0
+A
+1 1 0
+A
+17 1 0
+C
+75 175
+S
+#11435
+hammer gourd chui~
+a chui gourd hammer~
+A chui gourd hammer lies on the ground.~
+   This enormous war hammer takes two hands to swing. Its gourd-shaped iron
+head is over-weighted such that when you swing the hammer, it slams down with
+tremendous force.
+~
+1 emno an c 0 15
+0 8 6
+2 0
+A
+1 1 0
+C
+75 175
+S
+#11436
+lantern black pearl~
+a black pearl lantern~
+A black pearl lantern is lying here.~
+   Intricate filigree forms the shape of a paper lantern, but no light gleams
+from its core. Instead, a solitary pearl hovers in the exact center. When used
+as a focus for a powerful stream of mana, it unleashes a torrent of raging
+water.
+~
+1 mo an 0 0 12
+0 4 39
+2 0
+A
+8 1 0
+A
+17 2 0
+A
+22 3 0
+C
+75 175
+S
+#11437
+staff axe thunder~
+a thunder axe staff~
+A thunder axe staff is lying here, sparking.~
+   The long staff has a jade axe head at the end, crackling with light. Carved
+images down the length of the staff depict people and flowers in squares.
+~
+1 mo an ap 0 13
+0 6 17
+0 0
+A
+8 1 0
+A
+17 1 0
+A
+22 2 0
+C
+75 175
+S
+#11438
+danda death~
+a death danda~
+A death danda lies on the ground.~
+   It's a long metal staff with a buffalo head at one end and a coiled rope
+engraved around the shaft. This danda is meant to inflict agony on those who
+commit sin.
+~
+1 mo an p 0 14
+0 6 19
+2 0
+A
+8 1 0
+A
+9 1 0
+A
+22 2 0
+C
+75 175
+S
+#11439
+feather uplifted~
+an uplifted feather~
+An uplifted feather hangs in the air.~
+   A gleaming metal feather hangs in the air as effortlessly as a kestrel,
+hardly wavering in the breeze. From the rachis dangles a bauble of glass and
+fur, bound by a strand of pure light.
+~
+1 mo an 0 0 12
+0 6 22
+8 0
+A
+8 1 0
+A
+17 1 0
+A
+22 2 0
+C
+75 175
+S
+#11440
+disk disc jade meridian~
+a jade meridian disk~
+A jade meridian disk lies on the ground.~
+   The large, round disk is made from translucent green stone, intricately
+carved and inlaid with white and black metal spelling out ancient and
+unreadable curses.
+~
+1 mo an 0 0 13
+0 4 28
+1 0
+A
+8 1 0
+A
+7 2 0
+A
+23 3 0
+C
+75 175
+S
+#11441
+wand feather simurgh~
+a simurgh feather wand~
+A simurgh feather wand is lying on the ground.~
+   More feather than wand, it's meant to be held by the rachis, which is
+immense. You've rarely seen a bird big enough to shed a plume this size. The
+entire feather is plated in gleaming white metal that catches every stray mote
+of light.
+~
+1 mo an 0 0 14
+0 5 16
+2 0
+A
+8 1 0
+A
+7 2 0
+A
+23 2 0
+C
+75 175
+S
+#11442
+scepter sceptre flint brand~
+a flint brand scepter~
+A flint brand scepter is staked into the ground.~
+   Long enough that you might accurately call it a staff, the scepter is a
+spiraling pair of metal and wood culminating in a carved flint head. Its mere
+gesture causes a burning brand to appear on your intended target.
+~
+1 emo an p 0 16
+0 3 18
+1 0
+A
+8 1 0
+A
+23 3 0
+A
+7 2 0
+A
+16 1 0
+C
+75 175
+S
+#11443
+drum thunderclap clap~
+a thunderclap drum~
+A thunderclap drum lies on the ground.~
+   The large wooden drum is detailed with metallic ink that spells out dozens
+of symbols of power. Though their meaning is lost, they still imbue the drum
+with the booming sound of thunder and the capacity to discharge bolts of
+lightning with every strike.
+~
+1 emo an 0 0 15
+0 4 21
+0 0
+A
+8 1 0
+A
+9 1 0
+A
+23 2 0
+A
+7 2 0
+C
+75 175
+S
+#11444
+axe kiri-ono kiriono ono~
+a kiri-ono axe~
+A kiri-ono axe lies on the ground.~
+   The small axe has a well-balanced handle and a thin, sharp, curved wedge
+head. The head of the kiri-ono has three grooves on one side and four on the
+other. You could make quick work of a tree with this.
+~
+1 mo ano a 0 6
+0 6 2
+2 0
+A
+19 1 0
+A
+6 1 0
+A
+5 1 3
+C
+75 175
+S
+#11445
+pick sonbe~
+a sonbe pick~
+A sonbe pick is staked into the ground.~
+   The long-hafted sonbe is a common mining tool in some parts, well-forged for
+the purpose of extracting ore from tough mines.
+~
+1 emo ano h 0 7
+0 3 8
+2 0
+A
+19 1 0
+A
+6 4 0
+A
+5 1 3
+C
+75 175
+S
+#11446
+knife tumi~
+a tumi knife~
+A tumi knife is lying here.~
+   The crescent-bladed knife resembles ones used for ceremonial purposes,
+though this one is sized more for hobby and utility use.
+~
+1 mo ano f 0 7
+0 2 2
+2 0
+A
+19 1 0
+A
+6 3 0
+A
+11 1 0
+A
+5 1 3
+C
+75 175
+S
+#11447
+garb elegant trader~
+elegant trader garb~
+Some elegant trader garb is hanging here.~
+   Layers of brightly-colored and many-pocketed robes come together with
+glimmering brass buttons and golden stitching in this elegant outfit.
+~
+2 mo ad 0 0 16
+0 0 0
+11 0
+A
+5 1 3
+C
+1 1
+M
+12
+Trader $n stands before you in haute couture.~
+M
+8
+You don the elegant trader garb.~
+M
+9
+$n dons some elegant trader garb.~
+S
+#11448
+whistle minipet loyal terrier~
+a loyal terrier minipet whistle~
+A loyal terrier minipet whistle is lying here.~
+   This tin whistle is too high to hear, but using it will grant you a loyal
+terrier for life. This new friend can be summoned with the 'minipet' command
+after you use the whistle.
+~
+19 0 a 0 0 10
+11448 0 0
+2 0
+C
+1 1
+S
+#11449
+toolkit kit craftsman's craftsmans itinerant~
+the itinerant craftsman's toolkit~
+A craftsman's toolkit is lying here.~
+   The leather satchel unclasps and folds open to reveal a backstrap loom, a
+striking antler, a sharp knife, a full set of needles, and some rather
+intricate bobbins.
+~
+3 emo ao efgm 0 8
+0 0 0
+0 0
+A
+11 4 0
+A
+6 4 0
+A
+19 2 0
+A
+5 1 3
+C
+75 175
+S
+#11450
+toolset set worker's workers wayfaring~
+the wayfaring worker's toolset~
+A worker's toolset is lying nearby.~
+   A long knife, a steel saw, and folding scythe are wrapped in soft leather to
+protect the blades. A strong, double-stitched strap allows you to sling it over
+your back for long road journeys.
+~
+3 emo ao dfl 0 5
+0 0 0
+2 0
+A
+11 4 0
+A
+6 4 0
+A
+19 2 0
+A
+5 1 3
+C
+75 175
+M
+8
+You sling the wayfaring worker's tools over your shoulder.~
+M
+9
+$n slings a set of tools over $s shoulder.~
+S
+#11451
+bottle oil caravaner's finishing~
+a bottle of caravaner's finishing oil~
+A bottle of caravaner's finishing oil is lying here.~
+   A fine cork seals the tiny leather bottle, which is promised to contain a
+special finishing oil that can improve certain items beyond their ordinary
+quality. The oil is perfumed with exotic fragrances, of a kind not sold in this
+land. The merchant assured you that though the oil is mundane, the effect is of
+a magical nature.
+Type 'upgrade <item>' to apply the oil to any of the following items:
+  elegant trader garb
+  itinerant craftsman's toolkit
+  wayfaring worker's toolset
+  ring of the Iron Gate
+  ring of the Red Steppe
+  ring of the Moon Ledger
+  ring of the Green Hand
+  ring of the Road Without End
+~
+3 g a 0 0 2
+0 0 0
+7 0
+C
+1 1
+T 11451
+S
+#11452
+ring iron gate~
+the ring of the Iron Gate~
+A ring of the Iron Gate lies on the ground.~
+   It's an elaborately-cast ring, dark like iron, with filigree around the
+edges. The head of the ring is shaped like a gate or portcullis; this feature
+covers most of the lower finger when the ring is worn.
+   You may only wear one of the rings sold by the Wandering Traders at a time.
+   No outsiders ever returned from beyond the Iron Gate. But the merchants from
+within are said to have sold such rings as this on the road before the gate,
+forged beyond those famously unassailable walls.
+~
+2 amo ab 0 0 6
+0 0 0
+2 0
+A
+2 1 0
+A
+12 4 0
+A
+24 4 0
+C
+75 175
+T 11452
+S
+#11453
+ring red steppe~
+the ring of the Red Steppe~
+A ring of the Red Steppe lies here.~
+   The bronze ring is hammered all over, with tiny facets that catch the light
+at different angles. On the under side, tucked in the palm, is a surprisingly
+long spike. Perfect for an unexpected jab.
+   You may only wear one of the rings sold by the Wandering Traders at a time.
+   Few travelers can tolerate the treacherous pass and ascent to the Red
+Steppes, a land couched in fables and lore. Those who return from the journey
+bring back rings such as this one, forged by craftsmen unknown to the outside.
+~
+2 amo ab 0 0 5
+0 0 0
+13 0
+A
+1 1 0
+A
+21 8 0
+C
+75 175
+T 11452
+S
+#11454
+ring moon ledger~
+the ring of the Moon Ledger~
+A ring of the Moon Ledger stands on end.~
+   The opal band is all but translucent, catching only the rarest beam of
+light. The bottom of the ring, on the side that faces the palm, is flattened
+slightly; the rest of the ring is perfectly round.
+   You may only wear one of the rings sold by the Wandering Traders at a time.
+   Wandering merchants speak of the Moon Ledger as a group of artisans whose
+names are written on a particular list that grants them the exclusive right to
+forge rings of power such as this one. They have never shared their technique.
+~
+2 amo ab 0 0 7
+0 0 0
+14 0
+A
+8 1 0
+A
+22 8 0
+C
+75 175
+T 11452
+S
+#11455
+ring green hand~
+the ring of the Green Hand~
+A ring of the Green Hand is half-buried.~
+   The simple wooden hoop looks too large to fit your fingers, at first, but as
+you reach toward it, it seems smaller and smaller until it is precisely the
+right size. It is unstained and unadorned, and could easily be mistaken for a
+worthless trinket by someone unfamiliar with its significance.
+   You may only wear one of the rings sold by the Wandering Traders at a time.
+   Many traders have passed through the Earthen Way, but few have returned from
+its root path. Those who do speak of a wondrous place, well beyond belief,
+where crystals grow to the size of a royal carriage, and the roots of mighty
+trees are grown in loops to make rings of unspeakable power. Most, however,
+consider these stories to be creative fiction to hide the rings' true origin.
+~
+2 amo ab 0 0 9
+0 0 0
+0 0
+A
+8 1 0
+A
+7 3 0
+A
+23 5 0
+C
+75 175
+T 11452
+S
+#11456
+ring road without end~
+the ring of the Road Without End~
+A ring of the Road Without End lies here.~
+   The flat silver ring twists once on the underside -- if you can call it that
+-- producing a single endless surface, where the top is the bottom and the
+bottom is the top, allowing you to draw a line down both sides of the ring
+without lifting your finger, and follow that line without end.
+   You may only wear one of the rings sold by the Wandering Traders at a time.
+   The twisted loop of the ring was once believed to symbolize the eternal past
+and future of the old gods. But now it's considered a mere superstition and
+the true meaning of the ring is the endless path a person walks in this life
+and the next.
+~
+2 ao ab 0 0 10
+0 0 0
+3 0
+A
+2 1 0
+A
+18 3 0
+A
+17 5 0
+C
+75 175
+T 11452
+S
+#11457
+design handcart~
+the handcart design~
+The handcart design is on the ground.~
+   You unroll the design to find that it depicts a simple handcart. This small
+vehicle will let you transport more goods without needing an animal to pull it.
+Learn to craft: handcart (requires Advanced Woodworking)
+~
+7 0 a 0 0 4
+11457 0 0
+0 0
+C
+75 75
+S
+#11458
+schematic golden fluyt~
+the golden fluyt schematic~
+The golden fluyt schematic is on the ground.~
+   You unroll the schematic to find that it depicts a grand merchant vessel,
+quick enough to outrun the competition and with a pear-shaped hull that can
+hold tons of cargo.
+Learn to manufacture: golden fluyt (requires Shipbuilding and a Great Shipyard)
+~
+7 0 a 0 0 2
+11458 0 0
+0 0
+C
+75 75
+S
+#11459
+compass wandering trader's~
+a wandering trader's compass~
+A wandering trader's compass is lying here.~
+   The little brass trinket has a needle that spins like a compass, but it
+doesn't necessarily seem to point north. An inscription under the lid reads,
+'Best prices to be found, for those who seek...'  The wandering trader promises
+that if you follow the compass to the trader camp and buy an item, the merchant
+will refund you the price of this compass.
+   You can 'use' the compass to see which way it's pointing.
+   Long ago, a clever merchant paid a wizard a small fortune to enchant a stack
+of brass needles to always point to her shop, and each of these needles brought
+a fortune in kind.
+~
+3 p a 0 0 3
+0 0 0
+13 1152
+C
+1 1
+M
+17
+The needle breaks off of $p and, finding it worthless, you throw it away.~
+M
+18
+$p breaks and falls apart.~
+T 11459
+S
+$

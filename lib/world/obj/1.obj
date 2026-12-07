@@ -86,7 +86,7 @@ a yellow lightning stone~
 A translucent yellow lightning stone is lying here.~
 The lightning stone can be used for certain crafts and enchantments.
 ~
-3 l a 0 0 6
+3 l a 0 0 7
 0 0 0
 1 0
 C
@@ -97,6 +97,8 @@ This gem is an uncommon crafting material.~
 O+ 1 6600
 R
 4 5164 0
+R
+4 11406 0
 S
 #104
 stone bloodstone red stones gems~
@@ -104,7 +106,7 @@ a red bloodstone~
 A red bloodstone is sitting on the ground.~
 The bloodstone can be used for certain crafts and enchantments.
 ~
-3 l a 0 0 6
+3 l a 0 0 7
 0 0 0
 1 0
 C
@@ -115,6 +117,8 @@ This gem is an uncommon crafting material.~
 O+ 1 6600
 R
 4 5164 0
+R
+4 11406 0
 S
 #105
 block blocks stone huge~
@@ -1179,7 +1183,7 @@ a silver nugget~
 A silver nugget has fallen to the ground.~
 Silver can be melted down for money.
 ~
-15 l a 0 0 7
+15 l a 0 0 11
 2 0 0
 3 0
 C
@@ -1189,6 +1193,8 @@ M
 You can smelt it into ingots.~
 R
 4 5611 a
+R
+4 11405 a
 S
 #162
 gold-dust dust gold pile sparkling~
@@ -1196,7 +1202,7 @@ a pile of gold dust~
 Some sparkling gold dust is scattered across the ground.~
 Gold can be melted down for money.
 ~
-15 l a 0 0 8
+15 l a 0 0 9
 3 0 0
 4 0
 C
@@ -1206,6 +1212,8 @@ M
 You can smelt it into ingots.~
 R
 4 5611 a
+R
+4 11405 a
 S
 #163
 nocturnium-ore nocturnium ore chunk~
@@ -1324,7 +1332,7 @@ A silver ingot is stacked here.~
    Ingots are used in crafting, but aren't as valuable as the larger silver
 bars. They can be stored in your vault to add to your wealth.
 ~
-15 l a 0 0 10
+15 l a 0 0 11
 4 0 0
 3 0
 C
@@ -1335,6 +1343,8 @@ You can smelt it into bars for wealth or use it as a crafting material.~
 O+ 1 6751
 R
 4 5611 a
+R
+4 11405 a
 S
 #171
 gold-ingot gold ingots~
@@ -1343,7 +1353,7 @@ A gold ingot is stacked here.~
    Ingots are usually used in crafting, and aren't as valuable as larger bars
 of gold. They can be stored in the vault to add to your wealth.
 ~
-15 l a 0 0 11
+15 l a 0 0 12
 6 0 0
 4 0
 C
@@ -1354,6 +1364,8 @@ You can smelt it into bars for wealth or use it as a crafting material.~
 O+ 1 6751
 R
 4 5611 a
+R
+4 11405 a
 S
 #172
 silver-bar bars silver~
@@ -1362,7 +1374,7 @@ A bar of silver has been left on the ground.~
    Store the silver bar in your vault to gain wealth. You can also separate the
 bar back into ingots for crafting.
 ~
-15 l a 0 0 8
+15 l a 0 0 9
 10 1 0
 3 0
 C
@@ -1374,6 +1386,8 @@ This is valuable. Store it in your vault (or see HELP AUTOSTORE).~
 O+ 1 6750
 R
 4 5611 a
+R
+4 11405 a
 S
 #173
 gold-bar bars gold~
@@ -1382,7 +1396,7 @@ A bar of gold is lying on the ground.~
    Store the gold bar in your vault to gain wealth. You can also separate the
 bar back into ingots for crafting.
 ~
-15 l a 0 0 8
+15 l a 0 0 9
 16 1 0
 4 0
 C
@@ -1394,6 +1408,8 @@ This is valuable. Store it in your vault (or see HELP AUTOSTORE).~
 O+ 1 6750
 R
 4 5611 a
+R
+4 11405 a
 S
 #174
 gold-flake flake golden small~
@@ -1401,7 +1417,7 @@ a small flake of gold~
 A small golden flake is lying here.~
 You can smelt 8 gold flakes into an ingot using 'smelt gold flake ingot'.
 ~
-15 l a 0 0 5
+15 l a 0 0 6
 0 0 0
 4 0
 C
@@ -1411,6 +1427,8 @@ M
 You can smelt 8 gold flakes into an ingot.~
 R
 4 5611 a
+R
+4 11405 a
 S
 #175
 iron-ingot ingots iron~
@@ -1503,7 +1521,7 @@ a copper bar~
 A bar of copper has been left here.~
 Store the copper bar in your vault to gain wealth.
 ~
-15 l a 0 0 8
+15 l a 0 0 9
 1 1 0
 13 0
 C
@@ -1517,6 +1535,8 @@ R
 4 5115 a
 R
 4 5611 a
+R
+4 11405 a
 S
 #180
 flint flints chipped~

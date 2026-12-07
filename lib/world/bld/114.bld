@@ -1,0 +1,323 @@
+#11400
+Luxurious Tent~
+A Luxurious Tent~
+&0[  ]~
+1 0 aR 0
+0 0 0 -1
+A
+u
+C
+sleep~
+D
+   Colorful swaths of cloth drape from the sturdy tentpoles in the spacious
+tent. Plush mats cover the floor, except near the entrance where there's room
+for shoes and jackets. The occasional whiff of campfire smoke floats in through
+the door and out the roof.
+~
+E
+cloth colorful swaths drapes~
+Elegant cloth hangs from the tentpoles.
+~
+E
+tent~
+The tent is rather elegant.
+~
+E
+tentpoles poles~
+Carved wooden tentpoles support the structure.
+~
+E
+carvings~
+The wooden tentpoles are carved with various tradegoods.
+~
+E
+floor mats plush sleeping down~
+The mats are quite comfortable. You could fall right to sleep.
+~
+E
+smoke~
+From time to time, smoke drifts in the entrance from the campfire.
+~
+E
+up roof hole~
+There's a hole in the roof for ventilation.
+~
+E
+door exit flap~
+A simple flap functions as the door.
+~
+F
+d
+T 11403
+S
+#11405
+Merchant Bank~
+The Merchant Bank~
+&0[MB]~
+64 5 lR 0
+0 0 0 11405
+C
+deposit, withdraw, retrieve, store, warehouse~
+D
+   The merchant bank is well-appointed, with elegantly carved wood and fine
+tapestries. The small chamber holds a counting bench and an elaborate set of
+scales. Behind that, set in the heavy brick wall, is a massive vault door,
+securely locked.
+~
+E
+wood carved carvings~
+The bank's wooden features are finely carved and embellished.
+~
+E
+tapestries tapestry fine~
+The tapestries hanging on the walls depict simple scenes of commerce.
+~
+E
+bench counting~
+   The counting bench is wooden and rises just above waist height to allow the
+banker to work while standing. Both banks and counters are named for this
+bench.
+~
+E
+walls bricks~
+The walls are made from bricks and embellished with wood.
+~
+E
+door vault~
+   The vault door is far too heavy to open discreetly. Imagine what the bank
+keeps behind it...
+~
+E
+trim~
+The wooden trim has many delicate details as every inch of it has been carved.
+~
+E
+details~
+The details are quite delicate.
+~
+F
+DK
+I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
+M
+11403 100.00 c
+R
+6075 1 1 0
+R
+6000 1 1 0
+R
+6790 1 1 0
+S
+#11406
+Gemcutter~
+The Gemcutter's Workshop~
+&0[GC]~
+48 5 R 0
+0 0 0 11406
+C
+retrieve, store~
+D
+   The cluttered workshop is filled with tool-covered benches. There are
+magnifying glasses, cutting tools, and polishing rags. There's also a safe
+space to store a few gems. High windows allow a little light to spill in.
+~
+E
+benches workbenches~
+Workbenches fill most of the building.
+~
+E
+tools~
+All manner of tools cover these benches.
+~
+E
+glasses magnifying~
+   The magnifying glasses make objects look larger. Is this the first time
+you've seen one?
+~
+E
+rags polishing~
+Most of the rags are dirty.
+~
+E
+cutting~
+Various tools for cutting gems sit on the benches.
+~
+E
+windows~
+   The windows let in some light. It's also nice to be able to look out
+occasionally.
+~
+E
+trim wooden~
+The wooden trim is carved with many delicate details.
+~
+E
+details~
+The details are quite delicate.
+~
+I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
+R
+6000 1 1 0
+R
+6790 1 1 0
+S
+#11407
+Mansion~
+An Elegant Mansion~
+&0[&u==&0]~
+24 1 lR em
+10 4 0 -1
+D
+   The entrance to the mansion is finely appointed with smooth walls and dark
+wood accents. Glass transoms top the tall doors to bring ample light into the
+room. Fashionable window treatments help keep the home warm in the winter and
+cool in the summer.
+~
+E
+railings~
+The railings are carved with elegant finishes.
+~
+E
+elegant finishes~
+The finishes are quite elegant.
+~
+E
+doors~
+The doors are all carved with intricate reliefs.
+~
+E
+intricate reliefs~
+The reliefs are quite intricate.
+~
+E
+details~
+The details are quite delicate.
+~
+E
+trim~
+The trim is carved with many delicate details.
+~
+I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
+R
+6000 1 1 0
+R
+6790 1 1 0
+Z1 2
+S
+#11408
+Square Tower~
+A Square Tower~
+@.&w||@.~
+10 1 lR efm
+8 4 0 -1
+D
+   The base of the tower is a large, square room with thick stone walls. A
+staircase follows the wall, winding its way upward to rooms with a loftier
+view. The interior is embellished with carved wood, finely stained.
+~
+E
+railings~
+The railings are carved with many elegant finishes.
+~
+E
+doors~
+The doors are carved with intricate reliefs.
+~
+E
+trim wooden~
+All of the wooden trim is carved with countless delicate details.
+~
+E
+elegant finishes~
+The finishes are all quite elegant.
+~
+E
+intricate reliefs~
+The reliefs are all very intricate.
+~
+E
+delicate details~
+All the details are quite delicate.
+~
+H 0 1
+I 29 5007 100.00 1 r  # RUINS-TO-BLD: Ruins
+R
+6000 1 1 0
+R
+6790 1 1 0
+R
+6075 1 1 0
+T 11408
+T 11409
+Z1 12
+S
+#11409
+Square Staircase~
+The Tall Square Staircase~
+&0[  ]~
+1 0 aR 0
+0 0 0 -1
+D
+   The staircase rises up the four sides of the square tower, angling its way
+ever skyward. Tall windows on each wall allow you to gaze out across the
+country side and look down on the city.
+~
+E
+stairs staircase~
+The stairs follow the square walls.
+~
+E
+walls sides~
+The tower is square, with straight walls meeting at perfect corners.
+~
+E
+windows~
+Each wall has a tall window beside the stairs.
+~
+E
+railings~
+The railings are carved with many elegant finishes.
+~
+E
+doors~
+The doors are carved with intricate reliefs.
+~
+E
+elegant finishes~
+The finishes are all quite elegant.
+~
+E
+intricate reliefs~
+The reliefs are all very intricate.
+~
+E
+delicate details~
+All the details are quite delicate.
+~
+E
+trim~
+All of the wooden trim is carved with countless delicate details.
+~
+S
+#11458
+On Deck~
+On Deck~
+~
+0 0 aqHR 0
+0 0 0 -1
+C
+sail~
+D
+You're on deck, looking out over this side of the golden fluyt.
+~
+E
+railings~
+The railings are carved with many elegant finishes.
+~
+E
+elegant finishes~
+The finishes are all quite elegant.
+~
+M
+255 20.00 c
+S
+$

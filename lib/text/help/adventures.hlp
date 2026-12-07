@@ -1179,6 +1179,32 @@ most of the loot requires you to complete it at the original difficulty of
 
 See also: ADVENTURE
 #
+"WANDERING TRADERS" TRADERS TRADER
+
+Wandering Traders (level 75-175 merchant/crafting adventure)
+
+A web of wandering traders stretches across the lands of the worlds, bringing
+goods from afar at a reasonable price. Seek out these traders to and learn to
+build tall homes inspired by the towers of Bologna. Sail a golden fluyt like
+the Dutch merchants from the Age of Sail. Purchase unique buildings, rings,
+weapons, and more!
+
+This adventure has three different shops: the trader who sits at the tent (with
+the most items), the trader who wanders away from the tent (who sells most of
+the items), and the trader who spawns in your cities (who has the smallest set
+of items for sale). All three types of trader will buy basic resources from you
+('sell <item | all>').
+
+The 'contract' items can only be built one time per purchase. The mushroom crop
+can also only be planted on one tile per purchase; your empire doesn't know how
+to propagate these mushrooms.
+
+You may only wear one of the rings sold by the Wandering Traders at a time.
+
+Craftable gear from this adventure scales from level 75 to 175.
+
+See also: ADVENTURE
+#
 "WINTER WONDERLAND" "WINTER EVENT" SLEIGH "ICE PALACE" NORDLYS "GOOSE FARM"
 
 Winter Wonderland (event/adventure)

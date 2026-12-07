@@ -169,8 +169,8 @@ When using field - The variable returns:
 &cclimate&0 or &cclimate(FLAG)&0 - Get the list of climates or check if 1 climate
    is in the list (CLIMATE FLAGS).
 &ccomplete&0 - True if the room/building is complete (finished building).
-&ccontents&0 - The id of the first obj in the room.
-&ccontents(vnum)&0 - The id of the first obj in the room that has that vnum.
+&ccontents&0 - The first obj in the room.
+&ccontents(vnum)&0 - The first obj in the room that has that vnum.
 &ccoords&0 - The (x, y) location of the room on the map, also &ccoords(x)&0 or
    &ccoords(y)&0 to get either coord. Returns "(???, ???)" in unknown locations.
 &ccrop&0 - The name of the crop on the map room, if any.
@@ -180,6 +180,11 @@ When using field - The variable returns:
 &cdepletion(type)&0 - Get the current depletion amount (OLC DEPLETION) for the
    room, or change it with %room.depletion(type,amount)%; 0 is not-depleted.
 &cdirection(target)&0 - The approximate direction to the target.
+  &csubdirection(target,abbrev)&0 - Can include approximates like east-northeast
+    or ene (abbrev argument is optional and may be 1/0 or true/false).
+  &csubdirection(target,abbrev,for-character)&0 Optional argument to rotate the
+    subdirection for a particular character (since subdirections can't be
+    processed by %character.dir()% for players without Navigation).
 &cdismantling&0 - True if the room is being dismantled.
 &cdistance(target)&0 - The distance between this room and the target.
 &cempire&0 - The empire that owns the room, if any.
@@ -224,9 +229,9 @@ When using field - The variable returns:
    low in the east/west, high in the east/west
 &cname&0 - The name of the room.
 &cpainted&0 - The color the building is painted, if any.
-&cpeople&0 - The id of the first character in the room, or an empty return.
+&cpeople&0 - The first character in the room, or an empty return.
    Note that this will skip NO-SEE-IN-ROOM mobs.
-&cpeople(VNUM)&0 - The id of the first instance of that mob vnum in the room.
+&cpeople(VNUM)&0 - The first instance of that mob vnum in the room.
 &cplayers_present&0 - Number of players in the room; 0/false if none.
 &crmt_flagged(AFF)&0 - True if the room has a room template flag on it.
    If called with no argument, lists current flags instead.
@@ -243,8 +248,8 @@ When using field - The variable returns:
 &ctemplate&0 - The room template vnum, if any.
 &ctime(field)&0 - Time at this room. Fields: hour, day, month, year, day_of_year.
 &ctitle&0 - The room's title (shown on 'look').
-&cvehicles&0 - The id of the first vehicle in the room, if any
-   (then %veh.next_in_room%).
+&cvehicles&0 - The first vehicle in the room, if any (then %veh.next_in_room%).
+&cvehicles(VNUM)&0 - First instance of that vehicle in the room, if any.
 &cvar(name,default)&0 - Gets the value of that var if it exists and gets
    'default' if it doesn't. Default is optional; gets empty string if none.
 &cvarexists()&0 - Returns 1 if remote variable in subfield exists, 0 if not.

@@ -4,7 +4,7 @@ a magic gem~
 A magic gem has been left here.~
 You can feel the gem buzzing with magical power.
 ~
-3 0 a 0 0 7
+3 0 a 0 0 8
 0 0 0
 8 0
 C
@@ -12,6 +12,8 @@ C
 O+ 1 6600
 R
 4 5164 0
+R
+4 11406 0
 S
 #6601
 gem gems magic powerful~
@@ -19,7 +21,7 @@ a powerful magic gem~
 A powerful magic gem is lying here.~
 The raw power of this gem is practically bursting through its cold, hard shell.
 ~
-3 0 a 0 0 8
+3 0 a 0 0 9
 0 0 0
 8 0
 C
@@ -27,6 +29,8 @@ C
 O+ 1 6601
 R
 4 5164 0
+R
+4 11406 0
 S
 #6650
 herbs magic~

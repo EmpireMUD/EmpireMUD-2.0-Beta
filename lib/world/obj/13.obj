@@ -4,7 +4,7 @@ a glowing green seashell~
 A glowing green seashell is sitting on the ground.~
 The seashell can be used in certain crafts and enchantments.
 ~
-3 l a 0 0 7
+3 l a 0 0 8
 0 0 0
 1 0
 C
@@ -15,6 +15,8 @@ This gem is an uncommon crafting material.~
 O+ 1 6600
 R
 4 5164 0
+R
+4 11406 0
 S
 #1301
 barbfish striped remains fish~

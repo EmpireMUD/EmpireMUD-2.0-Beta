@@ -1,0 +1,90 @@
+#11400
+Wandering Traders: Here To Do Business~
+   The trader greets you with a smile and an offer to warm yourself by the
+campfire.
+   'Here to do business? I bring treasures from across the world. Got something
+to sell? I can always move some basic resources.'
+   Show the wandering trader you're here to exchange goods by providing some
+basic resources. You'll need 10 of one of the basic resource types: (rocks),
+(fibers), (blocks), or (lumber).
+~
+   The trader claps you on the back and smiles.
+   'You just made my day. Come back and trade with me any time.'
+   This exchange has earned you a little coin and a lot of good will. You can
+sell more basic resources to the wandering trader with the 'sell' command.
+There's also lots more to buy from them.
+~
+4 d 75 175 -1
+A
+1 11400
+P
+16 11400 0 5 a
+P
+6 11415 0 1 a
+P
+5 11415 0 1 a
+R
+7 11400 20
+R
+1 -1 100
+W
+1 6050 0 10 -
+W
+1 6400 0 10 -
+W
+1 6075 0 10 -
+W
+1 6000 0 10 -
+Z
+1 11400
+S
+#11415
+Wandering Traders: Business To Do~
+   The trader gives your hand a firm shake -- perhaps too firm, and perhaps
+held a bit too long.
+   'I was hoping to meet up with you along here. They say great things about
+you in these parts. Me, I'm just a humble merchant, traveling city to city to
+peddle wares from afar.'
+   The trader leans in close.
+   'If you want the best goods, though, go see my cousin. I don't think it's
+too far from here. Tell you what... buy this little compass and use it to find
+the bright tent where my cousin is camping. You won't regret it. We'll even
+give you back the price of the compass if you find something you like.'
+   Buy a wandering trader's compass ('buy compass') and then 'use' it to find
+the traders' campsite. Perhaps if you show up with some basic resources to
+trade, you can make a good first impression. Bring 10 of one of the basic
+resource types: (rocks), (fibers), (blocks), or (lumber).
+~
+   The trader claps you on the back and smiles.
+   'You just made my day. Come back and trade with me any time.'
+   This exchange has earned you a little coin and a lot of good will. You can
+sell more basic resources to the wandering trader with the 'sell' command.
+There's also lots more to buy from them.
+~
+3 d 75 175 -1
+A
+1 11404
+A
+1 11415
+P
+6 11400 0 1 a
+P
+5 11400 0 1 a
+P
+16 11400 0 5 a
+R
+7 11400 20
+R
+1 -1 100
+W
+1 6050 0 10 -
+W
+1 6400 0 10 -
+W
+1 6075 0 10 -
+W
+1 6000 0 10 -
+Z
+1 11400
+S
+$

@@ -1,0 +1,373 @@
+#11400
+#n trader~
+#n~
+A trader sits by the campfire. (list)
+~
+75 175 abdvIL 0 3
+0 3 0 4 -1 -1
+D
+   The sun-worn trader sits on a small, intricately decorated mat. The
+clothing, too, is unusual for these parts. In addition to the wares for sale,
+the trader will also buy basic resources.
+Commands: list, list id, buy, sell
+~
+F 11400
+I 4 11447 50.00 1 G  # LOOT: elegant trader garb
+I 4 11431 7.00 1 L  # LOOT: piercing katar
+I 4 11413 7.00 1 L  # LOOT: elegant walking stick
+I 4 11415 7.00 1 L  # LOOT: elegant walking shoes
+I 4 11417 7.00 1 L  # LOOT: elegant mercantile backpack
+I 4 11412 15.00 1 L  # LOOT: tasty mushroom
+I 4 11401 13.00 1 L  # LOOT: honeyed pastry with fruit and nuts
+I 4 11402 13.00 1 L  # LOOT: pilgrim flask
+I 4 11403 10.00 1 L  # LOOT: sleeping pass
+I 4 11410 10.00 1 L  # LOOT: mushroom billet
+I 4 11405 0.50 1 L  # LOOT: merchant bank contract
+I 4 11406 0.50 1 L  # LOOT: gemcutter contract
+I 4 11407 0.50 1 L  # LOOT: design for an elegant mansion
+I 4 11408 0.50 1 L  # LOOT: design for a square tower
+I 4 11414 0.50 1 L  # LOOT: elegant walking stick design
+I 4 11416 0.50 1 L  # LOOT: elegant walking shoes pattern
+I 4 11418 0.50 1 L  # LOOT: elegant mercantile backpack pattern
+I 4 11420 0.50 1 L  # LOOT: elegant traveling saddle pattern
+I 4 11457 0.50 1 L  # LOOT: handcart design
+I 4 11458 0.50 1 L  # LOOT: golden fluyt schematic
+I 4 11421 0.50 1 L  # LOOT: folio of tank weapon designs
+I 4 11422 0.50 1 L  # LOOT: folio of melee weapon designs
+I 4 11423 0.50 1 L  # LOOT: folio of caster weapon designs
+I 4 11424 0.50 1 L  # LOOT: folio of healer weapon designs
+I 4 11425 0.50 1 L  # LOOT: folio of quality tool designs
+I 4 11448 0.50 1 L  # LOOT: loyal terrier minipet whistle
+I 4 11449 0.50 1 L  # LOOT: itinerant craftsman's toolkit
+I 4 11450 0.50 1 L  # LOOT: wayfaring worker's toolset
+I 4 11452 0.50 1 L  # LOOT: ring of the Iron Gate
+I 4 11453 0.50 1 L  # LOOT: ring of the Red Steppe
+I 4 11454 0.50 1 L  # LOOT: ring of the Moon Ledger
+I 4 11455 0.50 1 L  # LOOT: ring of the Green Hand
+I 4 11456 0.50 1 L  # LOOT: ring of the Road Without End
+I 12 11431 7.00 1 L  # PICKPOCKET: piercing katar
+I 12 11413 7.00 1 L  # PICKPOCKET: elegant walking stick
+I 12 11415 7.00 1 L  # PICKPOCKET: elegant walking shoes
+I 12 11417 7.00 1 L  # PICKPOCKET: elegant mercantile backpack
+I 12 11412 15.00 1 L  # PICKPOCKET: tasty mushroom
+I 12 11401 13.00 1 L  # PICKPOCKET: honeyed pastry with fruit and nuts
+I 12 11402 13.00 1 L  # PICKPOCKET: pilgrim flask
+I 12 11403 10.00 1 L  # PICKPOCKET: sleeping pass
+I 12 11410 10.00 1 L  # PICKPOCKET: mushroom billet
+I 12 11405 0.50 1 L  # PICKPOCKET: merchant bank contract
+I 12 11406 0.50 1 L  # PICKPOCKET: gemcutter contract
+I 12 11407 0.50 1 L  # PICKPOCKET: design for an elegant mansion
+I 12 11408 0.50 1 L  # PICKPOCKET: design for a square tower
+I 12 11414 0.50 1 L  # PICKPOCKET: elegant walking stick design
+I 12 11416 0.50 1 L  # PICKPOCKET: elegant walking shoes pattern
+I 12 11418 0.50 1 L  # PICKPOCKET: elegant mercantile backpack pattern
+I 12 11420 0.50 1 L  # PICKPOCKET: elegant traveling saddle pattern
+I 12 11457 0.50 1 L  # PICKPOCKET: handcart design
+I 12 11458 0.50 1 L  # PICKPOCKET: golden fluyt schematic
+I 12 11421 0.50 1 L  # PICKPOCKET: folio of tank weapon designs
+I 12 11422 0.50 1 L  # PICKPOCKET: folio of melee weapon designs
+I 12 11423 0.50 1 L  # PICKPOCKET: folio of caster weapon designs
+I 12 11424 0.50 1 L  # PICKPOCKET: folio of healer weapon designs
+I 12 11425 0.50 1 L  # PICKPOCKET: folio of quality tool designs
+I 12 11448 0.50 1 L  # PICKPOCKET: loyal terrier minipet whistle
+I 12 11449 0.50 1 L  # PICKPOCKET: itinerant craftsman's toolkit
+I 12 11450 0.50 1 L  # PICKPOCKET: wayfaring worker's toolset
+I 12 11452 0.50 1 L  # PICKPOCKET: ring of the Iron Gate
+I 12 11453 0.50 1 L  # PICKPOCKET: ring of the Red Steppe
+I 12 11454 0.50 1 L  # PICKPOCKET: ring of the Moon Ledger
+I 12 11455 0.50 1 L  # PICKPOCKET: ring of the Green Hand
+I 12 11456 0.50 1 L  # PICKPOCKET: ring of the Road Without End
+T 11402
+T 11400
+T 11404
+T 11405
+T 11411
+S
+#11401
+terrier dog little~
+the terrier~
+A little terrier follows you with its eyes.
+~
+75 175 abdjL c 2
+0 0 14 9 -1 -1
+D
+   The scruffy white dog sits upright, with its ears twitching at every sound.
+Its paws are brown with dirt, but the dog is otherwise clean and well-groomed.
+Around its neck, it bears a red leather collar with brass spikes all the way
+around.
+~
+F 11400
+I 0 3012 100.00 1  # BUTCHER: fillet of raw meat
+I 1 1351 100.00 1  # SKIN: large skin
+M
+0
+$n twitches an ear to the side.~
+M
+0
+$n stares at you.~
+M
+0
+$n paws at the ground.~
+M
+0
+$n circles the campfire then sits back down.~
+M
+0
+$n sniffs at the air.~
+M
+0
+$n sniffs at the ground.~
+M
+0
+$n trots over and pees on a small bush.~
+T 11401
+S
+#11403
+guard mercenary~
+the mercenary guard~
+A mercenary guard stands near the vault.
+~
+75 175 abdoptuvAI 0 3
+0 3 0 1 -1 -1
+D
+The guard is dressed as a foreigner and doesn't seem to speak.
+~
+T 250
+S
+#11404
+#n wandering trader~
+Trader #n~
+A wandering trader is standing here. (list)
+~
+75 175 advIL 0 3
+0 1 102 1 -1 -1
+D
+   The trader is bundled up for protection against the sun and elements. A
+large pack and a handcart hold all the merchant's wares.  In addition to the
+wares for sale, the trader will also buy basic resources.
+Commands: list, list id, buy, sell
+~
+F 11400
+I 4 11447 50.00 1 G  # LOOT: elegant trader garb
+I 4 11430 6.00 1 L  # LOOT: lacquered katana
+I 4 11413 7.00 1 L  # LOOT: elegant walking stick
+I 4 11415 7.00 1 L  # LOOT: elegant walking shoes
+I 4 11417 7.00 1 L  # LOOT: elegant mercantile backpack
+I 4 11412 15.00 1 L  # LOOT: tasty mushroom
+I 4 11459 15.00 1 L  # LOOT: wandering trader's compass
+I 4 11401 12.00 1 L  # LOOT: honeyed pastry with fruit and nuts
+I 4 11402 12.00 1 L  # LOOT: pilgrim flask
+I 4 11410 10.00 1 L  # LOOT: mushroom billet
+I 4 11405 0.50 1 L  # LOOT: merchant bank contract
+I 4 11406 0.50 1 L  # LOOT: gemcutter contract
+I 4 11407 0.50 1 L  # LOOT: design for an elegant mansion
+I 4 11408 0.50 1 L  # LOOT: design for a square tower
+I 4 11414 0.50 1 L  # LOOT: elegant walking stick design
+I 4 11416 0.50 1 L  # LOOT: elegant walking shoes pattern
+I 4 11418 0.50 1 L  # LOOT: elegant mercantile backpack pattern
+I 4 11420 0.50 1 L  # LOOT: elegant traveling saddle pattern
+I 4 11457 0.50 1 L  # LOOT: handcart design
+I 4 11458 0.50 1 L  # LOOT: golden fluyt schematic
+I 4 11421 0.50 1 L  # LOOT: folio of tank weapon designs
+I 4 11422 0.50 1 L  # LOOT: folio of melee weapon designs
+I 4 11423 0.50 1 L  # LOOT: folio of caster weapon designs
+I 4 11424 0.50 1 L  # LOOT: folio of healer weapon designs
+I 4 11425 0.50 1 L  # LOOT: folio of quality tool designs
+I 4 11448 0.50 1 L  # LOOT: loyal terrier minipet whistle
+I 4 11449 0.50 1 L  # LOOT: itinerant craftsman's toolkit
+I 4 11450 0.50 1 L  # LOOT: wayfaring worker's toolset
+I 12 11430 6.00 1 L  # PICKPOCKET: lacquered katana
+I 12 11413 7.00 1 L  # PICKPOCKET: elegant walking stick
+I 12 11415 7.00 1 L  # PICKPOCKET: elegant walking shoes
+I 12 11417 7.00 1 L  # PICKPOCKET: elegant mercantile backpack
+I 12 11412 15.00 1 L  # PICKPOCKET: tasty mushroom
+I 12 11459 15.00 1 L  # PICKPOCKET: wandering trader's compass
+I 12 11401 12.00 1 L  # PICKPOCKET: honeyed pastry with fruit and nuts
+I 12 11402 12.00 1 L  # PICKPOCKET: pilgrim flask
+I 12 11410 10.00 1 L  # PICKPOCKET: mushroom billet
+I 12 11405 0.50 1 L  # PICKPOCKET: merchant bank contract
+I 12 11406 0.50 1 L  # PICKPOCKET: gemcutter contract
+I 12 11407 0.50 1 L  # PICKPOCKET: design for an elegant mansion
+I 12 11408 0.50 1 L  # PICKPOCKET: design for a square tower
+I 12 11414 0.50 1 L  # PICKPOCKET: elegant walking stick design
+I 12 11416 0.50 1 L  # PICKPOCKET: elegant walking shoes pattern
+I 12 11418 0.50 1 L  # PICKPOCKET: elegant mercantile backpack pattern
+I 12 11420 0.50 1 L  # PICKPOCKET: elegant traveling saddle pattern
+I 12 11457 0.50 1 L  # PICKPOCKET: handcart design
+I 12 11458 0.50 1 L  # PICKPOCKET: golden fluyt schematic
+I 12 11421 0.50 1 L  # PICKPOCKET: folio of tank weapon designs
+I 12 11422 0.50 1 L  # PICKPOCKET: folio of melee weapon designs
+I 12 11423 0.50 1 L  # PICKPOCKET: folio of caster weapon designs
+I 12 11424 0.50 1 L  # PICKPOCKET: folio of healer weapon designs
+I 12 11425 0.50 1 L  # PICKPOCKET: folio of quality tool designs
+I 12 11448 0.50 1 L  # PICKPOCKET: loyal terrier minipet whistle
+I 12 11449 0.50 1 L  # PICKPOCKET: itinerant craftsman's toolkit
+I 12 11450 0.50 1 L  # PICKPOCKET: wayfaring worker's toolset
+T 11402
+T 11404
+T 11405
+T 11404
+T 11411
+S
+#11405
+#n banker~
+#n the banker~
+#n stands at the counting bench.
+~
+75 175 abdqvI 0 3
+0 2 0 5 -1 -1
+D
+The banker is dressed in fine silks.
+~
+S
+#11406
+#n gemcutter cutter~
+#n the Gemcutter~
+#n the Gemcutter stands at one of the workbenches.
+~
+20 50 bdqvI 0 3
+0 2 0 15 -1 -1
+D
+The old gemcutter is hard at work.
+~
+S
+#11410
+bodyguard guard merchant's merchants~
+the merchant's bodyguard~
+The merchant's bodyguard stands nearby.
+~
+75 175 abdopvyI cm 3
+1 0 0 5 -1 -1
+D
+He stands off to one side and picks at his fingernails with a dagger.
+~
+F 11400
+I 4 11427 20.00 1  # LOOT: heavy knobkerrie
+_
+Basic bodyguard for the main two traders.
+~
+S
+#11415
+#n wandering trader~
+a wandering trader~
+A wandering trader is standing here, pack laden. (list)
+~
+50 100 adovI 0 3
+0 0 102 5 -1 -1
+D
+   The sun-worn trader is bundled in layers of thin cloth and burdened by a
+hefty pack full of goods to sell.  In addition to the wares for sale, the
+trader will also buy basic resources.
+Commands: list, list id, buy, sell
+~
+F 11400
+I 4 11427 8.00 1 L  # LOOT: heavy knobkerrie
+I 4 11413 9.00 1 L  # LOOT: elegant walking stick
+I 4 11415 8.00 1 L  # LOOT: elegant walking shoes
+I 4 11417 7.00 1 L  # LOOT: elegant mercantile backpack
+I 4 11412 15.00 1 L  # LOOT: tasty mushroom
+I 4 11459 20.00 1 L  # LOOT: wandering trader's compass
+I 4 11401 14.00 1 L  # LOOT: honeyed pastry with fruit and nuts
+I 4 11402 12.00 1 L  # LOOT: pilgrim flask
+I 4 11405 0.50 1 L  # LOOT: merchant bank contract
+I 4 11406 0.50 1 L  # LOOT: gemcutter contract
+I 4 11407 0.50 1 L  # LOOT: design for an elegant mansion
+I 4 11408 0.50 1 L  # LOOT: design for a square tower
+I 4 11414 0.50 1 L  # LOOT: elegant walking stick design
+I 4 11416 0.50 1 L  # LOOT: elegant walking shoes pattern
+I 4 11418 0.50 1 L  # LOOT: elegant mercantile backpack pattern
+I 4 11420 0.50 1 L  # LOOT: elegant traveling saddle pattern
+I 4 11457 0.50 1 L  # LOOT: handcart design
+I 4 11421 0.50 1 L  # LOOT: folio of tank weapon designs
+I 4 11422 0.50 1 L  # LOOT: folio of melee weapon designs
+I 4 11423 0.50 1 L  # LOOT: folio of caster weapon designs
+I 4 11424 0.50 1 L  # LOOT: folio of healer weapon designs
+I 4 11425 0.50 1 L  # LOOT: folio of quality tool designs
+I 12 11427 8.00 1 L  # PICKPOCKET: heavy knobkerrie
+I 12 11413 9.00 1 L  # PICKPOCKET: elegant walking stick
+I 12 11415 8.00 1 L  # PICKPOCKET: elegant walking shoes
+I 12 11417 7.00 1 L  # PICKPOCKET: elegant mercantile backpack
+I 12 11412 15.00 1 L  # PICKPOCKET: tasty mushroom
+I 12 11459 20.00 1 L  # PICKPOCKET: wandering trader's compass
+I 12 11401 14.00 1 L  # PICKPOCKET: honeyed pastry with fruit and nuts
+I 12 11402 12.00 1 L  # PICKPOCKET: pilgrim flask
+I 12 11405 0.50 1 L  # PICKPOCKET: merchant bank contract
+I 12 11406 0.50 1 L  # PICKPOCKET: gemcutter contract
+I 12 11407 0.50 1 L  # PICKPOCKET: design for an elegant mansion
+I 12 11408 0.50 1 L  # PICKPOCKET: design for a square tower
+I 12 11414 0.50 1 L  # PICKPOCKET: elegant walking stick design
+I 12 11416 0.50 1 L  # PICKPOCKET: elegant walking shoes pattern
+I 12 11418 0.50 1 L  # PICKPOCKET: elegant mercantile backpack pattern
+I 12 11420 0.50 1 L  # PICKPOCKET: elegant traveling saddle pattern
+I 12 11457 0.50 1 L  # PICKPOCKET: handcart design
+I 12 11421 0.50 1 L  # PICKPOCKET: folio of tank weapon designs
+I 12 11422 0.50 1 L  # PICKPOCKET: folio of melee weapon designs
+I 12 11423 0.50 1 L  # PICKPOCKET: folio of caster weapon designs
+I 12 11424 0.50 1 L  # PICKPOCKET: folio of healer weapon designs
+I 12 11425 0.50 1 L  # PICKPOCKET: folio of quality tool designs
+T 11402
+T 11405
+T 11411
+_
+This is the city-spawning version.
+~
+S
+#11416
+bodyguard guard merchant's merchants~
+the merchant's bodyguard~
+The merchant's bodyguard stands nearby.
+~
+50 100 abdopvyI cm 3
+1 0 0 5 -1 -1
+D
+He stands off to one side and picks at his fingernails with a dagger.
+~
+F 11400
+I 4 11427 20.00 1  # LOOT: heavy knobkerrie
+_
+Lower-level bodyguard for merchant 11415
+~
+S
+#11448
+terrier loyal~
+a loyal terrier~
+A loyal terrier sits to one side.
+~
+1 1 bdoD dmn 1
+0 0 71 9 -1 -1
+D
+   The little white dog wags its tail as it sits, tongue lolling out, watching
+everything that moves.
+~
+M
+15
+A loyal terrier is doggie-paddling.~
+M
+0
+$n cocks $s head.~
+M
+0
+$n watches a bug fly by.~
+M
+0
+$n pants happily with $s tongue out.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+M
+0
+$n wags $s tail.~
+S
+$
