@@ -1111,7 +1111,7 @@ QCMD(qcmd_list) {
 	if (quest_list) {
 		count = 0;
 		LL_COUNT(quest_list, qtl, count);
-		build_page_display(ch, "There are %d quest%s available here%s.", count, PLURAL(count), PRF_FLAGGED(ch, PRF_NO_TUTORIALS) ? "" : " (type 'start' to see them)");
+		build_page_display(ch, "There %s %d quest%s available here%s.", (count == 1 ? "is" : "are"), count, PLURAL(count), PRF_FLAGGED(ch, PRF_NO_TUTORIALS) ? "" : " (type 'start' to see them)");
 	}
 	free_quest_temp_list(quest_list);
 	

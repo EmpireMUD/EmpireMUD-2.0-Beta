@@ -2451,7 +2451,7 @@ void olc_show_object(char_data *ch) {
 	sprintbit(GET_OBJ_EXTRA(obj), extra_bits, buf1, TRUE);
 	build_page_display(ch, "<%sflags\t0> %s", OLC_LABEL_VAL(GET_OBJ_EXTRA(obj), NOBITS), buf1);
 	
-	sprintbit(GET_OBJ_TOOL_FLAGS(obj), tool_flags, buf1, TRUE);
+	prettier_sprintbit(GET_OBJ_TOOL_FLAGS(obj), tool_flags, buf1);
 	build_page_display(ch, "<%stools\t0> %s", OLC_LABEL_VAL(GET_OBJ_TOOL_FLAGS(obj), NOBITS), buf1);
 	
 	sprintbit(GET_OBJ_REQUIRES_TOOL(obj), tool_flags, buf1, TRUE);
