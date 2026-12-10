@@ -1582,6 +1582,13 @@ void show_workforce_why(empire_data *emp, char_data *ch, char *argument) {
 	build_page_display(ch, "Recent workforce problems:\r\n%s", unsupplied);
 	
 	if (*argument) {	// normal display
+		// check no-work
+		if (only_room) {
+			if (ROOM_AFF_FLAGGED(only_room, ROOM_AFF_NO_WORK)) {
+				build_page_display(ch, "%s all chores: no-work", coord_display(ch, X_COORD(only_room), Y_COORD(only_room), TRUE));
+			}
+		}
+		
 		LL_FOREACH(EMPIRE_WORKFORCE_LOG(emp), wf_log) {
 			if (only_loc != NOWHERE && only_loc != wf_log->loc) {
 				continue;	// not here
