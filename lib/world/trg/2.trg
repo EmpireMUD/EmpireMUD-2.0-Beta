@@ -28,7 +28,7 @@ L q 4
 ~
 if %actor.skill(Stealth)% > 0
   %send% %actor% No point trying to bribe ~%self -- you already know the Stealth skill.
-elseif !%ator.can_gain_new_skills%
+elseif !%actor.can_gain_new_skills%
   %send% %actor% No point trying to bribe ~%self -- you can't learn a new skill tree right now.
 else
   %send% %actor% ~%self% doesn't take bribes like that any more. Complete ^%self% quest instead.
@@ -42,7 +42,7 @@ L q 4
 ~
 if %actor.skill(Stealth)% > 0
   %send% %actor% No point trying to bribe ~%self -- you already know the Stealth skill.
-elseif !%ator.can_gain_new_skills%
+elseif !%actor.can_gain_new_skills%
   %send% %actor% No point trying to bribe ~%self -- you can't learn a new skill tree right now.
 else
   %send% %actor% ~%self% doesn't take bribes like that any more. Complete ^%self% quest instead.
