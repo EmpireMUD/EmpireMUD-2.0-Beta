@@ -2413,11 +2413,20 @@ SHOW(show_quests) {
 		
 		build_page_display(ch, "%s's completed quests:", GET_NAME(vict));
 		HASH_ITER(hh, GET_COMPLETED_QUESTS(vict), pcq, next_pcq) {
+			qst = quest_proto(pcq->vnum);
+			
 			if (time(0) - pcq->last_completed < SECS_PER_REAL_DAY) {
-				diff = (time(0) - pcq->last_completed) / SECS_PER_REAL_HOUR;
-				safe_snprintf(when, sizeof(when), "(%d hour%s ago)", diff, PLURAL(diff));
+				// today
+				if (qst && QUEST_FLAGGED(qst, QST_DAILY)) {
+					safe_snprintf(when, sizeof(when), "(today)");
+				}
+				else {
+					diff = (time(0) - pcq->last_completed) / SECS_PER_REAL_HOUR;
+					safe_snprintf(when, sizeof(when), "(%d hour%s ago)", diff, PLURAL(diff));
+				}
 			}
 			else {
+				// previous day
 				diff = (time(0) - pcq->last_completed) / SECS_PER_REAL_DAY;
 				safe_snprintf(when, sizeof(when), "(%d day%s ago)", diff, PLURAL(diff));
 			}
