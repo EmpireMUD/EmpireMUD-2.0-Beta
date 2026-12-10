@@ -3341,6 +3341,8 @@ OLC_MODULE(oedit_quick_recipe) {
 	obj = GET_OLC_OBJECT(ch->desc) = setup_olc_object(NULL);
 	obj->proto_data->type_flag = ITEM_RECIPE;
 	set_obj_val(obj, VAL_RECIPE_VNUM, GET_CRAFT_VNUM(cft));
+	obj->proto_data->min_scale_level = 1;
+	obj->proto_data->max_scale_level = 1;
 	
 	// keywords
 	safe_snprintf(buf, sizeof(buf), "%s %s", (*argument ? argument : "recipe"), GET_CRAFT_NAME(cft));
