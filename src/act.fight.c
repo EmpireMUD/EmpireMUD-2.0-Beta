@@ -205,7 +205,7 @@ ACMD(do_consider) {
 			safe_snprintf(buf, sizeof(buf), "Hit cap against $M: %d.", get_hit_cap_for(ch, get_approximate_level(vict), GET_DEXTERITY(vict), MOB_FLAGS(vict)));
 		}
 		if (hitch < 50) {
-			safe_snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "%sYou would have trouble hitting $M.", (*buf ? "  " : ""));
+			safe_snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "%sYou would have trouble hitting $M.", (*buf ? " " : ""));
 			any = TRUE;
 		}
 		act(buf, FALSE, ch, NULL, vict, TO_CHAR);
@@ -217,7 +217,7 @@ ACMD(do_consider) {
 			safe_snprintf(buf, sizeof(buf), "Dodge cap against $M: %d.", get_dodge_cap_for(ch, get_approximate_level(vict), GET_DEXTERITY(vict), MOB_FLAGS(vict)));
 		}
 		if (hitch > 50) {
-			safe_snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "%sYou would have trouble dodging $S attacks.", (*buf ? "  " : ""));
+			safe_snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "%sYou would have trouble dodging $S attacks.", (*buf ? " " : ""));
 			any = TRUE;
 		}
 		act(buf, FALSE, ch, NULL, vict, TO_CHAR);
