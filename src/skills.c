@@ -2418,6 +2418,10 @@ ACMD(do_skills) {
 		if (show_all_info && !PRF_FLAGGED(ch, PRF_NO_TUTORIALS) && max_level < SKILL_MAX_LEVEL(skill)) {
 			build_page_display(ch, "(For higher level abilities, use 'skill %s -all')", SKILL_NAME(skill));
 		}
+		
+		if (!PRF_FLAGGED(ch, PRF_NO_TUTORIALS) && can_specialize_skill(ch, skill, FALSE)) {
+			build_page_display_str(ch, "You may specialize in this skill (HELP SPECIALIZE).");
+		}
 
 		// skill swap?
 		if (config_get_bool("skill_swap_allowed") && GET_SKILL_LEVEL(ch) >= config_get_int("skill_swap_min_level")) {
