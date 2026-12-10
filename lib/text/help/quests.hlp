@@ -145,7 +145,7 @@ See also: KEEP, QUEST, QUEST TRACKER
 #
 "QUEST LIST"
 
-Usage:  quest list
+Usage:  quest list [keywords]
 
 This command shows all the quests you're on, and their progress.
 
