@@ -247,6 +247,8 @@ When using field - The variable returns:
 &cadd_diplomacy(emp,type)&0 - Adds a given diplomatic relationship type with
    another empire (peace, war, thievery, allied, nonaggression, trade,
    distrust, truce).
+&cadd_produced(obj,amount)&0 - Marks that the empire produced a certain number of
+   an object (obj may be vnum or %obj% variable; amount may be negative).
 &cadd_progress(vnum)&0 - Grants a progression goal (preferably set NO-AUTOSTART).
 &cadjective&0 - Adjective form of the empire's name.
 &cbanner&0 - Empire's banner (as a color code).
@@ -263,6 +265,7 @@ When using field - The variable returns:
 &ccoins&0 - How many coins the empire has in its vaults.
 &cdescription&0 - The empire's full description.
 &cfame&0 - The empire's total fame value.
+&cget_produced(obj)&0 - How many of obj (vnum or %obj% variable) empire produced.
 &cgive_coins(amount)&0 - Adds to the empire's coin count. This is always in the
    empire's own currency (no exchange rate).
 &cgreatness&0 - The empire's total greatness value.
