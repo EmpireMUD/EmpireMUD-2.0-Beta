@@ -907,10 +907,10 @@ void show_craft_info(char_data *ch, char *argument, int craft_type) {
 			
 			// show building line
 			if (*buf) {
-				msg_to_char(ch, "Builds: %s (%s)\r\n", GET_BLD_NAME(bld), buf);
+				msg_to_char(ch, "%s: %s (%s)\r\n", (CRAFT_FLAGGED(craft, CRAFT_DISMANTLE_ONLY) ? "Dismantles" : "Builds"), GET_BLD_NAME(bld), buf);
 			}
 			else {
-				msg_to_char(ch, "Builds: %s\r\n", GET_BLD_NAME(bld));
+				msg_to_char(ch, "%s: %s\r\n", (CRAFT_FLAGGED(craft, CRAFT_DISMANTLE_ONLY) ? "Dismantles" : "Builds"), GET_BLD_NAME(bld));
 			}
 		}
 		else {
