@@ -19,6 +19,7 @@
 *   Ability Prototypes
 *   Class Prototypes
 *   Skill Prototypes
+*   Spell Prototypes
 *   Inline Skill Functions
 */
 
@@ -578,6 +579,9 @@ bool remove_vnum_from_class_abilities(struct class_ability **list, any_vnum vnum
 void update_class_and_abilities(char_data *ch);
 
 
+ //////////////////////////////////////////////////////////////////////////////
+//// CLASS PROTOTYPES ////////////////////////////////////////////////////////
+
 // skill data
 extern skill_data *skill_table;
 extern skill_data *sorted_skills;
@@ -600,6 +604,7 @@ void add_ability_by_set(char_data *ch, ability_data *abil, int skill_set, bool r
 bool can_gain_exp_from(char_data *ch, char_data *vict, ability_data *abil);
 bool can_gain_skill_from(char_data *ch, ability_data *abil);
 bool can_use_ability(char_data *ch, any_vnum ability, int cost_pool, int cost_amount, int cooldown_type);
+bool can_specialize_skill(char_data *ch, skill_data *sk, bool send_messages);
 bool can_wear_item(char_data *ch, obj_data *item, bool send_messages);
 void charge_ability_cost(char_data *ch, int cost_pool, int cost_amount, int cooldown_type, int cooldown_time, int wait_type);
 void check_ability_levels(char_data *ch, any_vnum skill);

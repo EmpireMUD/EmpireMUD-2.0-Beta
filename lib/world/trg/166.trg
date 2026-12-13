@@ -1197,8 +1197,12 @@ end
 ~
 #16618
 winter dress up~
-1 c 2 8
+1 c 2 12
 L b 223
+L b 10501
+L b 11401
+L b 11448
+L b 18885
 L s 16617
 L s 16618
 L s 16619
@@ -1226,7 +1230,8 @@ if %target.morph%
 end
 if %actor.on_quest(16617)%
   set questnum 16617
-  if %target.vnum% != 223
+  set terrier_list 223 10501 11401 11448 18885
+  if !(%terrier_list% ~= %target.vnum%)
     %send% %actor% You're looking for a terrier to dress up.
     halt
   elseif %actor.empire% != %target.empire%

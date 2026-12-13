@@ -3084,6 +3084,7 @@ void perform_immort_where(char_data *ch, char *arg) {
 	vehicle_data *veh;
 	char_data *i;
 	obj_data *k;
+	room_data *rm;
 	struct page_display *line;
 
 	if (!*arg) {
@@ -3099,8 +3100,13 @@ void perform_immort_where(char_data *ch, char *arg) {
 						line = build_page_display(ch, "%-20s - [%7d]%s %s", GET_NAME(i), GET_ROOM_VNUM(IN_ROOM(i)), coord_display(ch, X_COORD(IN_ROOM(i)), Y_COORD(IN_ROOM(i)), TRUE), get_room_name(IN_ROOM(i), FALSE));
 					}
 					
-					if (ROOM_INSTANCE(IN_ROOM(d->character))) {
-						append_page_display_line(line, " (%s)", GET_ADV_NAME(INST_ADVENTURE(ROOM_INSTANCE(IN_ROOM(d->character)))));
+					// check instance
+					rm = IN_ROOM(d->character);
+					while (GET_ROOM_VEHICLE(rm) && IN_ROOM(GET_ROOM_VEHICLE(rm))) {
+						rm = IN_ROOM(GET_ROOM_VEHICLE(rm));
+					}
+					if (ROOM_INSTANCE(rm)) {
+						append_page_display_line(line, " (%s)", GET_ADV_NAME(INST_ADVENTURE(ROOM_INSTANCE(rm))));
 					}
 				}
 			}

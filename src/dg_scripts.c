@@ -7077,6 +7077,50 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig, int typ
 							*str = '\0';
 						}
 					}
+					else if (!str_cmp(field, "add_produced")) {
+						// add_production(obj_vnum,amount)
+						if (subfield && *subfield) {
+							// arg1: obj vnum
+							// arg2: amount (optional)
+							char arg1[256], arg2[256];
+							int amount = 1;
+							obj_vnum vnum = NOTHING;
+							obj_data *find;
+						
+							comma_args(subfield, arg1, arg2);
+							if (*arg2) {
+								// assume a number; 0 for errors is fine
+								amount = atoi(arg2);
+							}
+							if (*arg1) {
+								// obj var or vnum?
+								if (isdigit(*arg1) && (find = obj_proto(atoi(arg1)))) {
+									vnum = GET_OBJ_VNUM(find);
+								}
+								else if (*arg1 == UID_CHAR && (find = get_obj(arg1))) {
+									vnum = GET_OBJ_VNUM(find);
+								}
+								
+								// valid result?
+								if (vnum != NOTHING && amount != 0) {
+									add_production_total(e, vnum, amount);
+									safe_snprintf(str, slen, "%d", get_production_total(e, vnum));
+								}
+								else {
+									// missing data
+									safe_snprintf(str, slen, "0");
+								}
+							}
+							else {
+								// missing obj
+								safe_snprintf(str, slen, "0");
+							}
+						}
+						else {
+							// error
+							safe_snprintf(str, slen, "0");
+						}
+					}
 					else if (!str_cmp(field, "add_progress")) {
 						if (subfield && *subfield) {
 							progress_data *prg;
@@ -7210,7 +7254,17 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig, int typ
 					break;
 				}
 				case 'g': {	// emp.g*
-					if (!str_cmp(field, "give_coins")) {
+					if (!str_cmp(field, "get_produced")) {
+						obj_data *find;
+						
+						if (subfield && *subfield && ((isdigit(*subfield) && (find = obj_proto(atoi(subfield)))) || (*subfield == UID_CHAR && (find = get_obj(subfield))))) {
+							safe_snprintf(str, slen, "%d", get_production_total(e, GET_OBJ_VNUM(find)));
+						}
+						else {
+							safe_snprintf(str, slen, "0");
+						}
+					}
+					else if (!str_cmp(field, "give_coins")) {
 						if (subfield && isdigit(*subfield)) {
 							increase_empire_coins(e, e, atoi(subfield));
 						}

@@ -1087,6 +1087,8 @@ QCMD(qcmd_list) {
 	struct player_quest *pq;
 	int count;
 	
+	skip_spaces(&argument);
+	
 	if (!GET_QUESTS(ch)) {
 		msg_to_char(ch, "You aren't on any quests.\r\n");
 		msg_to_char(ch, "%s\r\n", show_daily_quest_line(ch));
@@ -1100,7 +1102,9 @@ QCMD(qcmd_list) {
 	
 	build_page_display(ch, "Your quests:");
 	LL_FOREACH(GET_QUESTS(ch), pq) {
-		list_one_active_quest_to_page_display(ch, pq);
+		if (!argument || multi_isname(argument, get_quest_name_by_proto(pq->vnum))) {
+			list_one_active_quest_to_page_display(ch, pq);
+		}
 	}
 	
 	// show dailies status, too
@@ -1111,7 +1115,7 @@ QCMD(qcmd_list) {
 	if (quest_list) {
 		count = 0;
 		LL_COUNT(quest_list, qtl, count);
-		build_page_display(ch, "There are %d quest%s available here%s.", count, PLURAL(count), PRF_FLAGGED(ch, PRF_NO_TUTORIALS) ? "" : " (type 'start' to see them)");
+		build_page_display(ch, "There %s %d quest%s available here%s.", (count == 1 ? "is" : "are"), count, PLURAL(count), PRF_FLAGGED(ch, PRF_NO_TUTORIALS) ? "" : " (type 'start' to see them)");
 	}
 	free_quest_temp_list(quest_list);
 	

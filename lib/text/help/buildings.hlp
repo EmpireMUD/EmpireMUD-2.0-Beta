@@ -347,7 +347,7 @@ DOCK DOCKS
 &b~&0==&g.&0  Docks  (Seafarers goal)
 
 The docks allow you a safe place to moor your ships, and are required for the
-shipping system.
+shipping system. You can sail ships into this building.
 
 Cannot be painted.
 
@@ -370,7 +370,8 @@ ESTUARYGARDEN "ESTUARY GARDEN"
 Grows:  whitegrass
 
 By gardening in the fertile area where the river meets the sea, it is possible
-to grow rare whitegrass in greater abundance.
+to grow rare whitegrass in greater abundance. You can sail ships through the
+estuary garden.
 
 You can pick more herbs than normal before the tile is depleted.
 
@@ -441,7 +442,8 @@ FISHERY OCEANFISHERY "OCEAN FISHERY" RIVERFISHERY "RIVER FISHERY" LAKEFISHERY "L
 &0(&c~~&0)  lakefishery (Stilt Buildings goal)
 
 You can build a fishery on the coast (ocean), on a river, or on a lake. It
-supplies more fish than a normal water tile.
+supplies more fish than a normal water tile. You can sail ships through the
+fishery building.
 
 Fisheries cannot be painted.
 
@@ -966,7 +968,7 @@ RAFTGARDEN "RAFT GARDEN"
 Grows:  bileberries
 
 The raft garden uses mats of sticks tied to the banks of rivers to grow the
-unusual and poisonous bileberries.
+unusual and poisonous bileberries. You can sail ships through raft gardens.
 
 You can pick more herbs than normal before the tile is depleted.
 

@@ -2418,6 +2418,10 @@ ACMD(do_skills) {
 		if (show_all_info && !PRF_FLAGGED(ch, PRF_NO_TUTORIALS) && max_level < SKILL_MAX_LEVEL(skill)) {
 			build_page_display(ch, "(For higher level abilities, use 'skill %s -all')", SKILL_NAME(skill));
 		}
+		
+		if (!PRF_FLAGGED(ch, PRF_NO_TUTORIALS) && can_specialize_skill(ch, skill, FALSE)) {
+			build_page_display_str(ch, "You may specialize in this skill (HELP SPECIALIZE).");
+		}
 
 		// skill swap?
 		if (config_get_bool("skill_swap_allowed") && GET_SKILL_LEVEL(ch) >= config_get_int("skill_swap_min_level")) {
@@ -2438,15 +2442,9 @@ ACMD(do_skills) {
 
 // this is a temporary command for picking skill specs, and will ultimately be replaced by quests or other mechanisms
 ACMD(do_specialize) {
-	struct player_skill_data *plsk, *next_plsk;
-	int count, max_level_allowed, specialty_allowed;
 	skill_data *sk;
 	
 	skip_spaces(&argument);
-	
-	// make certain these are up-to-date
-	max_level_allowed = config_get_int("skills_at_max_level");
-	specialty_allowed = config_get_int("skills_at_specialty_level") + max_level_allowed;
 	
 	if (!*argument) {
 		msg_to_char(ch, "Specialize in which skill?\r\n");
@@ -2454,44 +2452,10 @@ ACMD(do_specialize) {
 	else if (!(sk = find_skill_by_name(argument))) {
 		msg_to_char(ch, "No such skill.\r\n");
 	}
-	else if (SKILL_FLAGGED(sk, SKILLF_NO_SPECIALIZE)) {
-		msg_to_char(ch, "You can't specialize in that skill using this command.\r\n");
-	}
-	else if (get_skill_level(ch, SKILL_VNUM(sk)) != BASIC_SKILL_CAP && get_skill_level(ch, SKILL_VNUM(sk)) != SPECIALTY_SKILL_CAP) {
-		msg_to_char(ch, "You can only specialize skills which are at %d or %d.\r\n", BASIC_SKILL_CAP, SPECIALTY_SKILL_CAP);
-	}
-	else if (get_skill_level(ch, SKILL_VNUM(sk)) >= SKILL_MAX_LEVEL(sk)) {
-		msg_to_char(ch, "%s cannot go above %d.\r\n", SKILL_NAME(sk), SKILL_MAX_LEVEL(sk));
+	else if (!can_specialize_skill(ch, sk, TRUE)) {
+		// sends own messages
 	}
 	else {
-		// check > basic
-		if (get_skill_level(ch, SKILL_VNUM(sk)) == BASIC_SKILL_CAP) {
-			count = 0;
-			HASH_ITER(hh, GET_SKILL_HASH(ch), plsk, next_plsk) {
-				if (plsk->level > BASIC_SKILL_CAP) {
-					++count;
-				}
-			}
-			if ((count + 1) > specialty_allowed) {
-				msg_to_char(ch, "You can only have at most %d skill%s above level %d.\r\n", specialty_allowed, (specialty_allowed != 1 ? "s" : ""), BASIC_SKILL_CAP);
-				return;
-			}
-		}
-		
-		// check > specialty
-		if (get_skill_level(ch, SKILL_VNUM(sk)) == SPECIALTY_SKILL_CAP) {
-			count = 0;
-			HASH_ITER(hh, GET_SKILL_HASH(ch), plsk, next_plsk) {
-				if (plsk->level > SPECIALTY_SKILL_CAP) {
-					++count;
-				}
-			}
-			if ((count + 1) > max_level_allowed) {
-				msg_to_char(ch, "You can only have %d skill%s above level %d.\r\n", max_level_allowed, PLURAL(max_level_allowed), SPECIALTY_SKILL_CAP);
-				return;
-			}
-		}
-
 		// le done
 		set_skill(ch, SKILL_VNUM(sk), get_skill_level(ch, SKILL_VNUM(sk)) + 1);
 		msg_to_char(ch, "You have specialized in %s.\r\n", SKILL_NAME(sk));
@@ -2528,6 +2492,95 @@ bool can_gain_exp_from(char_data *ch, char_data *vict, ability_data *abil) {
 	}
 	
 	// seems ok
+	return TRUE;
+}
+
+
+/**
+* Determines if a player can currently use the "specialize" command to move a
+* skill up to the next tier.
+*
+* @param char_data *ch The player.
+* @param skill_data *sk Which skill.
+* @param bool send_messages If TRUE, sends an error to the player on failure.
+* @return bool TRUE if the player may specialize; FALSE if not.
+*/
+bool can_specialize_skill(char_data *ch, skill_data *sk, bool send_messages) {
+	struct player_skill_data *plsk, *next_plsk;
+	int count, max_level_allowed, specialty_allowed;
+	
+	// make certain these are up-to-date
+	max_level_allowed = config_get_int("skills_at_max_level");
+	specialty_allowed = config_get_int("skills_at_specialty_level") + max_level_allowed;
+	
+	if (!ch) {
+		// unknown error
+		return FALSE;
+	}
+	else if (IS_NPC(ch)) {
+		if (send_messages) {
+			msg_to_char(ch, "Mobs can't specialize in skills.\r\n");
+		}
+		return FALSE;
+	}
+	else if (!sk) {
+		if (send_messages) {
+			msg_to_char(ch, "Unknown skill.\r\n");
+		}
+		return FALSE;
+	}
+	else if (SKILL_FLAGGED(sk, SKILLF_NO_SPECIALIZE)) {
+		if (send_messages) {
+			msg_to_char(ch, "You can't specialize in that skill using this command.\r\n");
+		}
+		return FALSE;
+	}
+	else if (get_skill_level(ch, SKILL_VNUM(sk)) != BASIC_SKILL_CAP && get_skill_level(ch, SKILL_VNUM(sk)) != SPECIALTY_SKILL_CAP) {
+		if (send_messages) {
+			msg_to_char(ch, "You can only specialize skills which are at %d or %d.\r\n", BASIC_SKILL_CAP, SPECIALTY_SKILL_CAP);
+		}
+		return FALSE;
+	}
+	else if (get_skill_level(ch, SKILL_VNUM(sk)) >= SKILL_MAX_LEVEL(sk)) {
+		if (send_messages) {
+			msg_to_char(ch, "%s cannot go above %d.\r\n", SKILL_NAME(sk), SKILL_MAX_LEVEL(sk));
+		}
+		return FALSE;
+	}
+	
+	// check > basic
+	if (get_skill_level(ch, SKILL_VNUM(sk)) == BASIC_SKILL_CAP) {
+		count = 0;
+		HASH_ITER(hh, GET_SKILL_HASH(ch), plsk, next_plsk) {
+			if (plsk->level > BASIC_SKILL_CAP) {
+				++count;
+			}
+		}
+		if ((count + 1) > specialty_allowed) {
+			if (send_messages) {
+				msg_to_char(ch, "You can only have at most %d skill%s above level %d.\r\n", specialty_allowed, (specialty_allowed != 1 ? "s" : ""), BASIC_SKILL_CAP);
+			}
+			return FALSE;
+		}
+	}
+	
+	// check > specialty
+	if (get_skill_level(ch, SKILL_VNUM(sk)) == SPECIALTY_SKILL_CAP) {
+		count = 0;
+		HASH_ITER(hh, GET_SKILL_HASH(ch), plsk, next_plsk) {
+			if (plsk->level > SPECIALTY_SKILL_CAP) {
+				++count;
+			}
+		}
+		if ((count + 1) > max_level_allowed) {
+			if (send_messages) {
+				msg_to_char(ch, "You can only have %d skill%s above level %d.\r\n", max_level_allowed, PLURAL(max_level_allowed), SPECIALTY_SKILL_CAP);
+			}
+			return FALSE;
+		}
+	}
+	
+	// looks like we made it: can specialize
 	return TRUE;
 }
 

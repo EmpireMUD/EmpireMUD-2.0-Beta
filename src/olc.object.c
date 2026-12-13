@@ -2451,7 +2451,7 @@ void olc_show_object(char_data *ch) {
 	sprintbit(GET_OBJ_EXTRA(obj), extra_bits, buf1, TRUE);
 	build_page_display(ch, "<%sflags\t0> %s", OLC_LABEL_VAL(GET_OBJ_EXTRA(obj), NOBITS), buf1);
 	
-	sprintbit(GET_OBJ_TOOL_FLAGS(obj), tool_flags, buf1, TRUE);
+	prettier_sprintbit(GET_OBJ_TOOL_FLAGS(obj), tool_flags, buf1);
 	build_page_display(ch, "<%stools\t0> %s", OLC_LABEL_VAL(GET_OBJ_TOOL_FLAGS(obj), NOBITS), buf1);
 	
 	sprintbit(GET_OBJ_REQUIRES_TOOL(obj), tool_flags, buf1, TRUE);
@@ -3341,6 +3341,8 @@ OLC_MODULE(oedit_quick_recipe) {
 	obj = GET_OLC_OBJECT(ch->desc) = setup_olc_object(NULL);
 	obj->proto_data->type_flag = ITEM_RECIPE;
 	set_obj_val(obj, VAL_RECIPE_VNUM, GET_CRAFT_VNUM(cft));
+	obj->proto_data->min_scale_level = 1;
+	obj->proto_data->max_scale_level = 1;
 	
 	// keywords
 	safe_snprintf(buf, sizeof(buf), "%s %s", (*argument ? argument : "recipe"), GET_CRAFT_NAME(cft));

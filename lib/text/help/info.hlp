@@ -1257,7 +1257,7 @@ Composite/total level: This is the sum of your skill and gear levels. It is the
 Highest level: Your highest-ever composite level is used for determining the
    reward level for special events and for which items you can equip. You can
    equip items up to 25 levels above you (50 for BoP items) once you hit level
-   100. Bellow 100, items must be in the same level range as you (1-50, 50-75,
+   100. Below 100, items must be in the same level range as you (1-50, 50-75,
    75-100).
 
 Levels for mobs and items are rounded up to the next 5 (e.g. 71 to 75, 109 to
