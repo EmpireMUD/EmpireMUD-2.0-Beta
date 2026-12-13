@@ -108,7 +108,7 @@ set obj %pers.inventory(%vnum%)%
 if %obj%
   %send% %pers% You find %amt%x @%obj% in @%self%!
   if %pers.empire%
-    nop %pers.empire_add_produced(%vnum%,%amt%)%
+    nop %pers.empire.add_produced(%vnum%,%amt%)%
   end
 end
 %purge% %self%
@@ -203,7 +203,7 @@ set obj %pers.inventory(%vnum%)%
 if %obj%
   %send% %pers% You find %amt%x @%obj% in @%self%!
   if %pers.empire%
-    nop %pers.empire_add_produced(%vnum%,%amt%)%
+    nop %pers.empire.add_produced(%vnum%,%amt%)%
   end
 end
 %purge% %self%
