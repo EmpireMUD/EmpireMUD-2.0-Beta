@@ -1102,7 +1102,7 @@ QCMD(qcmd_list) {
 	
 	build_page_display(ch, "Your quests:");
 	LL_FOREACH(GET_QUESTS(ch), pq) {
-		if (!argument || multi_isname(argument, get_quest_name_by_proto(pq->vnum))) {
+		if (!*argument || multi_isname(argument, get_quest_name_by_proto(pq->vnum))) {
 			list_one_active_quest_to_page_display(ch, pq);
 		}
 	}
