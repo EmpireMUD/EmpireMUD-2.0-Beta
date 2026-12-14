@@ -3883,7 +3883,7 @@ ACMD(do_inventory) {
 		
 		DL_FOREACH2(ch->carrying, obj, next_content) {
 			// qualify it
-			if (*argument && !multi_isname(argument, GET_OBJ_KEYWORDS(obj))) {
+			if (*argument && !MATCH_ITEM_NAME_MULTI(argument, obj)) {
 				continue;	// not matching keywords
 			}
 			if (cmp && !is_component(obj, cmp)) {
