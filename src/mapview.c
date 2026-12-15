@@ -3127,7 +3127,7 @@ void perform_immort_where(char_data *ch, char *arg) {
 			}
 		}
 		DL_FOREACH(object_list, k) {
-			if (CAN_SEE_OBJ(ch, k) && multi_isname(arg, GET_OBJ_KEYWORDS(k))) {
+			if (CAN_SEE_OBJ(ch, k) && MATCH_ITEM_NAME_MULTI(arg, k)) {
 				found = 1;
 				print_object_location(++num, k, ch, TRUE);
 			}

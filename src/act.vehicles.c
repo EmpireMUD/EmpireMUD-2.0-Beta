@@ -1178,7 +1178,7 @@ void do_get_from_vehicle(char_data *ch, vehicle_data *veh, char *arg, int mode, 
 			return;
 		}
 		DL_FOREACH_SAFE2(VEH_CONTAINS(veh), obj, next_obj, next_content) {
-			if (CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+			if (CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || MATCH_ITEM_NAME(arg, obj))) {
 				found = TRUE;
 				if (!perform_get_from_vehicle(ch, obj, veh, mode)) {
 					break;
@@ -1360,7 +1360,7 @@ void do_put_obj_in_vehicle(char_data *ch, vehicle_data *veh, int dotmode, char *
 	}
 	else {
 		DL_FOREACH_SAFE2(ch->carrying, obj, next_obj, next_content) {
-			if (CAN_SEE_OBJ(ch, obj) && (dotmode == FIND_ALL || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+			if (CAN_SEE_OBJ(ch, obj) && (dotmode == FIND_ALL || MATCH_ITEM_NAME(arg, obj))) {
 				if (OBJ_FLAGGED(obj, OBJ_KEEP)) {
 					continue;
 				}

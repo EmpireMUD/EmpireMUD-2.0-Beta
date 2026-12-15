@@ -340,7 +340,7 @@ void do_summon_materials(char_data *ch, char *argument) {
 		}
 		
 		proto = store->proto;
-		if (proto && multi_isname(objname, GET_OBJ_KEYWORDS(proto)) && (++pos == number)) {
+		if (proto && MATCH_ITEM_NAME_MULTI(objname, proto) && (++pos == number)) {
 			found = TRUE;
 			
 			if (!CAN_WEAR(proto, ITEM_WEAR_TAKE)) {
@@ -817,7 +817,7 @@ ACMD(do_ready) {
 		
 		LL_FOREACH(ABIL_DATA(abil), adl) {
 			if (adl->type == ADL_READY_WEAPON && (proto = obj_proto(adl->vnum))) {
-				if (multi_isname(arg, GET_OBJ_KEYWORDS(proto))) {
+				if (MATCH_ITEM_NAME_MULTI(arg, proto)) {
 					found = TRUE;
 					found_abil = abil;
 					break;

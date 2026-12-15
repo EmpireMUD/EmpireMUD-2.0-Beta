@@ -297,7 +297,7 @@ int Board_show_board(int board_type, char_data *ch, char *arg, obj_data *board) 
 
 	one_argument(arg, tmp);
 
-	if (!*tmp || !isname(tmp, GET_OBJ_KEYWORDS(board)))
+	if (!*tmp || !MATCH_ITEM_NAME(tmp, board))
 		return (0);
 
 	if (GET_ACCESS_LEVEL(ch) < READ_LVL(board_type)) {
@@ -360,8 +360,9 @@ int Board_display_msg(int board_type, char_data *ch, char *arg, obj_data *board)
 	one_argument(arg, number);
 	if (!*number)
 		return (0);
-	if (isname(number, GET_OBJ_KEYWORDS(board)))	/* so "read board" works */
+	if (MATCH_ITEM_NAME(number, board)) {	/* so "read board" works */
 		return (Board_show_board(board_type, ch, arg, board));
+	}
 	if (strchr(number, '.'))	/* read 2.mail, look 2.sword */
 		return (0);
 	if (!isdigit(*number) || (!(msg = atoi(number))))

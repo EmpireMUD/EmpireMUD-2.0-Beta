@@ -223,7 +223,7 @@ SHOW(show_resource) {
 	}
 	else {	// look up by name
 		HASH_ITER(hh, object_table, obj_iter, next_obj) {
-			if (GET_OBJ_STORAGE(obj_iter) && multi_isname(argument, GET_OBJ_KEYWORDS(obj_iter))) {
+			if (GET_OBJ_STORAGE(obj_iter) && MATCH_ITEM_NAME_MULTI(argument, obj_iter)) {
 				proto = obj_iter;
 				break;
 			}
@@ -2204,7 +2204,7 @@ SHOW(show_produced) {
 			if (!(obj = egt->proto)) {
 				continue;	// no obj?
 			}
-			if (*argument && vnum != egt->vnum && !multi_isname(argument, GET_OBJ_KEYWORDS(obj))) {
+			if (*argument && vnum != egt->vnum && !MATCH_ITEM_NAME_MULTI(argument, obj)) {
 				continue;	// searched
 			}
 		

@@ -2825,7 +2825,7 @@ static void get_from_container(char_data *ch, obj_data *cont, char *arg, int mod
 			return;
 		}
 		DL_FOREACH_SAFE2(cont->contains, obj, next_obj, next_content) {
-			if (CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+			if (CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || MATCH_ITEM_NAME(arg, obj))) {
 				found = 1;
 				if (!perform_get_from_container(ch, obj, cont, mode))
 					break;
@@ -2967,7 +2967,7 @@ static void get_from_room(char_data *ch, char *arg, int howmany) {
 			return;
 		}
 		DL_FOREACH_SAFE2(ROOM_CONTENTS(IN_ROOM(ch)), obj, next_obj, next_content) {
-			if (CAN_SEE_OBJ(ch, obj) && (dotmode == FIND_ALL || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+			if (CAN_SEE_OBJ(ch, obj) && (dotmode == FIND_ALL || MATCH_ITEM_NAME(arg, obj))) {
 				found = 1;
 				if (!perform_get_from_room(ch, obj)) {
 					break;
@@ -4933,7 +4933,7 @@ void warehouse_inventory(char_data *ch, char *argument, int mode) {
 		if (!home_mode && !imm_access && iter->island != island) {
 			continue;
 		}
-		if (*argument && !multi_isname(argument, GET_OBJ_KEYWORDS(iter->obj))) {
+		if (*argument && !MATCH_ITEM_NAME_MULTI(argument, iter->obj)) {
 			continue;
 		}
 		
@@ -5028,7 +5028,7 @@ void warehouse_identify(char_data *ch, char *argument, int mode) {
 		if (!home_mode && !imm_access && iter->island != island) {
 			continue;
 		}
-		if (!num_only && !multi_isname(argument, GET_OBJ_KEYWORDS(iter->obj))) {
+		if (!num_only && !MATCH_ITEM_NAME_MULTI(argument, iter->obj)) {
 			continue;
 		}
 		
@@ -5159,7 +5159,7 @@ void warehouse_retrieve(char_data *ch, char *argument, int mode) {
 		if (!home_mode && !imm_access && iter->island != island) {
 			continue;
 		}
-		if (!num_only && !multi_isname(argument, GET_OBJ_KEYWORDS(iter->obj))) {
+		if (!num_only && !MATCH_ITEM_NAME_MULTI(argument, iter->obj)) {
 			continue;
 		}
 		
@@ -5458,7 +5458,7 @@ ACMD(do_buy) {
 			if (!(obj = obj_proto(item->vnum))) {
 				continue;	// no obj
 			}
-			if (!multi_isname(argument, GET_OBJ_KEYWORDS(obj))) {
+			if (!MATCH_ITEM_NAME_MULTI(argument, obj)) {
 				continue;
 			}
 			if (--number > 0) {
@@ -5686,10 +5686,12 @@ ACMD(do_draw) {
 	
 	// detect based on args
 	if (!obj) {
-		if ((obj = GET_EQ(ch, WEAR_SHEATH_1)) && isname(arg, GET_OBJ_KEYWORDS(obj)))
+		if ((obj = GET_EQ(ch, WEAR_SHEATH_1)) && MATCH_ITEM_NAME(arg, obj)) {
 			loc = WEAR_SHEATH_1;
-		else if ((obj = GET_EQ(ch, WEAR_SHEATH_2)) && isname(arg, GET_OBJ_KEYWORDS(obj)))
+		}
+		else if ((obj = GET_EQ(ch, WEAR_SHEATH_2)) && MATCH_ITEM_NAME(arg, obj)) {
 			loc = WEAR_SHEATH_2;
+		}
 		else {
 			msg_to_char(ch, "You have nothing by that name sheathed!\r\n");
 			return;
@@ -6752,7 +6754,7 @@ ACMD(do_get) {
 				}
 			}
 			DL_FOREACH2(ch->carrying, cont, next_content) {
-				if (CAN_SEE_OBJ(ch, cont) && (cont_dotmode == FIND_ALL || isname(arg2, GET_OBJ_KEYWORDS(cont)))) {
+				if (CAN_SEE_OBJ(ch, cont) && (cont_dotmode == FIND_ALL || MATCH_ITEM_NAME(arg2, cont))) {
 					if (GET_OBJ_TYPE(cont) == ITEM_CONTAINER || IS_CORPSE(cont)) {
 						found = 1;
 						get_from_container(ch, cont, arg1, FIND_OBJ_INV, amount);
@@ -6764,7 +6766,7 @@ ACMD(do_get) {
 				}
 			}
 			DL_FOREACH2(ROOM_CONTENTS(IN_ROOM(ch)), cont, next_content) {
-				if (CAN_SEE_OBJ(ch, cont) && (cont_dotmode == FIND_ALL || isname(arg2, GET_OBJ_KEYWORDS(cont)))) {
+				if (CAN_SEE_OBJ(ch, cont) && (cont_dotmode == FIND_ALL || MATCH_ITEM_NAME(arg2, cont))) {
 					if (GET_OBJ_TYPE(cont) == ITEM_CONTAINER || IS_CORPSE(cont)) {
 						get_from_container(ch, cont, arg1, FIND_OBJ_ROOM, amount);
 						found = 1;
@@ -6776,7 +6778,7 @@ ACMD(do_get) {
 				}
 			}
 			for (iter = 0; iter < NUM_WEARS; ++iter) {
-				if ((cont = GET_EQ(ch, iter)) && CAN_SEE_OBJ(ch, cont) && (cont_dotmode == FIND_ALL || isname(arg2, GET_OBJ_KEYWORDS(cont)))) {
+				if ((cont = GET_EQ(ch, iter)) && CAN_SEE_OBJ(ch, cont) && (cont_dotmode == FIND_ALL || MATCH_ITEM_NAME(arg2, cont))) {
 					if (GET_OBJ_TYPE(cont) == ITEM_CONTAINER || IS_CORPSE(cont)) {
 						get_from_container(ch, cont, arg1, FIND_OBJ_EQUIP, amount);
 						found = 1;
@@ -6877,7 +6879,7 @@ ACMD(do_give) {
 				send_to_char("You don't seem to be holding anything.\r\n", ch);
 			else {
 				DL_FOREACH_SAFE2(ch->carrying, obj, next_obj, next_content) {
-					if (CAN_SEE_OBJ(ch, obj) && !OBJ_FLAGGED(obj, OBJ_KEEP) && ((dotmode == FIND_ALL || isname(arg, GET_OBJ_KEYWORDS(obj))))) {
+					if (CAN_SEE_OBJ(ch, obj) && !OBJ_FLAGGED(obj, OBJ_KEEP) && ((dotmode == FIND_ALL || MATCH_ITEM_NAME(arg, obj)))) {
 						perform_give(ch, vict, obj);
 						any = TRUE;
 					}
@@ -7363,7 +7365,7 @@ ACMD(do_list) {
 				continue;	// no obj
 			}
 			if (*argument) {	// search option
-				ok = multi_isname(argument, GET_OBJ_KEYWORDS(obj));
+				ok = MATCH_ITEM_NAME_MULTI(argument, obj);
 				if (!ok) {
 					ok = (item->currency == NOTHING && !str_cmp(argument, "coins"));
 				}
@@ -7814,7 +7816,7 @@ ACMD(do_put) {
 			}
 			else {
 				DL_FOREACH_SAFE2(ch->carrying, obj, next_obj, next_content) {
-					if (obj != cont && CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || isname(theobj, GET_OBJ_KEYWORDS(obj)))) {
+					if (obj != cont && CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || MATCH_ITEM_NAME(theobj, obj))) {
 						if (OBJ_FLAGGED(obj, OBJ_KEEP)) {
 							continue;
 						}
@@ -7933,7 +7935,7 @@ ACMD(do_remove) {
 		else {
 			found = 0;
 			for (i = 0; i < NUM_WEARS; i++)
-				if (GET_EQ(ch, i) && CAN_SEE_OBJ(ch, GET_EQ(ch, i)) && isname(arg, GET_OBJ_KEYWORDS(GET_EQ(ch, i)))) {
+				if (GET_EQ(ch, i) && CAN_SEE_OBJ(ch, GET_EQ(ch, i)) && MATCH_ITEM_NAME(arg, GET_EQ(ch, i))) {
 					perform_remove(ch, i);
 					found = 1;
 				}
@@ -8065,7 +8067,7 @@ ACMD(do_retrieve) {
 			}
 			
 			if (store->amount > 0 && (objn = store->proto) && obj_can_be_retrieved(objn, IN_ROOM(ch), GET_LOYALTY(ch))) {
-				if (multi_isname(objname, GET_OBJ_KEYWORDS(objn)) && (++pos == number)) {
+				if (MATCH_ITEM_NAME_MULTI(objname, objn) && (++pos == number)) {
 					found = 1;
 					
 					if (stored_item_requires_withdraw(objn) && !has_permission(ch, PRIV_WITHDRAW, IN_ROOM(ch))) {
@@ -8241,7 +8243,7 @@ ACMD(do_seed) {
 			return;
 		}
 		DL_FOREACH_SAFE2(ch->carrying, obj, next_obj, next_content) {
-			if (!OBJ_FLAGGED(obj, OBJ_SEEDED) && !IS_STOLEN(obj) && has_interaction(GET_OBJ_INTERACTIONS(obj), INTERACT_SEED) && CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+			if (!OBJ_FLAGGED(obj, OBJ_SEEDED) && !IS_STOLEN(obj) && has_interaction(GET_OBJ_INTERACTIONS(obj), INTERACT_SEED) && CAN_SEE_OBJ(ch, obj) && (obj_dotmode == FIND_ALL || MATCH_ITEM_NAME(arg, obj))) {
 				// ok: seed 1 of many
 				any = TRUE;
 				if (run_interactions(ch, GET_OBJ_INTERACTIONS(obj), INTERACT_SEED, IN_ROOM(ch), NULL, obj, NULL, seed_obj_interact)) {
@@ -8360,10 +8362,10 @@ ACMD(do_sheathe) {
 	}
 	
 	// determine obj and from_loc
-	if ((obj = GET_EQ(ch, WEAR_WIELD)) && (!*arg || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+	if ((obj = GET_EQ(ch, WEAR_WIELD)) && (!*arg || MATCH_ITEM_NAME(arg, obj))) {
 		from_loc = WEAR_WIELD;
 	}
-	else if ((obj = GET_EQ(ch, WEAR_HOLD)) && IS_WEAPON(obj) && (!*arg || isname(arg, GET_OBJ_KEYWORDS(obj)))) {
+	else if ((obj = GET_EQ(ch, WEAR_HOLD)) && IS_WEAPON(obj) && (!*arg || MATCH_ITEM_NAME(arg, obj))) {
 		from_loc = WEAR_HOLD;
 	}
 	else if (*arg) {
@@ -8490,7 +8492,7 @@ ACMD(do_ship) {
 				if (!(proto = obj_proto(sd->vnum))) {
 					continue;
 				}
-				if (*keywords && !multi_isname(keywords, GET_OBJ_KEYWORDS(proto))) {
+				if (*keywords && !MATCH_ITEM_NAME_MULTI(keywords, proto)) {
 					// skip non-matching keywords, if-requested
 					continue;
 				}
@@ -8546,7 +8548,7 @@ ACMD(do_ship) {
 			if (!(proto = obj_proto(sd->vnum))) {
 				continue;
 			}
-			if (!multi_isname(keywords, GET_OBJ_KEYWORDS(proto))) {
+			if (!MATCH_ITEM_NAME_MULTI(keywords, proto)) {
 				continue;
 			}
 			if (sd->from_island != GET_ISLAND_ID(IN_ROOM(ch))) {
