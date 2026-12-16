@@ -380,6 +380,17 @@ else
   end
 end
 ~
+#11412
+Wandering Traders: Tent repair~
+0 b 5 1
+L r 11400
+~
+set tent %self.room.vehicles(11400)%
+if %tent% && %tent.health% < %tent.maxhealth%
+  %echo% ~%self% stitches and repairs @%tent%.
+  %restore% %tent%
+end
+~
 #11421
 Wandering Traders: Learn design folio~
 1 c 2 28
