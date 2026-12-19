@@ -1126,7 +1126,7 @@ ACMD(do_mpurge) {
 	}
 	// bad arg
 	else {
-		mob_log(ch, "mpurge: bad argument");
+		mob_log(ch, "mpurge: bad argument '%s'", arg);
 	}
 }
 

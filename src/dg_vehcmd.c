@@ -697,7 +697,7 @@ VCMD(do_vpurge) {
 		extract_vehicle(v);
 	}
 	else {
-		veh_log(veh, "vpurge: bad argument");
+		veh_log(veh, "vpurge: bad argument '%s'", arg);
 	}
 }
 

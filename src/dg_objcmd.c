@@ -905,7 +905,7 @@ OCMD(do_opurge) {
 		extract_obj(o);
 	}
 	else {
-		obj_log(obj, "opurge: bad argument");
+		obj_log(obj, "opurge: bad argument '%s'", arg);
 	}
 }
 

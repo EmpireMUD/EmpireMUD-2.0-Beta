@@ -1110,7 +1110,7 @@ WCMD(do_wpurge) {
 		extract_obj(obj);
 	}
 	else {
-		wld_log(room, "wpurge: bad argument");
+		wld_log(room, "wpurge: bad argument '%s'", arg);
 	}
 }
 
