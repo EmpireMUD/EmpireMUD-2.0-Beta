@@ -1678,7 +1678,7 @@ void do_instance_info(char_data *ch, char *argument) {
 		if (INST_MOB_COUNTS(inst)) {
 			build_page_display(ch, "Mob counts:");
 			HASH_ITER(hh, INST_MOB_COUNTS(inst), mc, next_mc) {
-				build_page_display_col(ch, 5, FALSE, "%3dx %s", mc->count, skip_filler(get_mob_name_by_proto(mc->vnum, FALSE)));
+				build_page_display_col(ch, 3, FALSE, "%3dx %s", mc->count, skip_filler(get_mob_name_by_proto(mc->vnum, FALSE)));
 			}
 		}
 		
