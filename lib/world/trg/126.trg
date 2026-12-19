@@ -1259,7 +1259,7 @@ L w 12629
 ~
 wait 0
 set actor %self.carried_by%
-if !%actor%
+if !%actor% || !%instance.start%
   %purge% %self%
   halt
 end
