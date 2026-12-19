@@ -1625,7 +1625,7 @@ void do_instance_info(char_data *ch, char *argument) {
 			}
 		}
 		
-		msg_to_char(ch, "\tcInstance %d: [%d] %s\t0\r\n", inst_num, GET_ADV_VNUM(INST_ADVENTURE(inst)), GET_ADV_NAME(INST_ADVENTURE(inst)));
+		build_page_display(ch, "\tcInstance %d: [%d] %s\t0", inst_num, GET_ADV_VNUM(INST_ADVENTURE(inst)), GET_ADV_NAME(INST_ADVENTURE(inst)));
 		
 		if (INST_LOCATION(inst)) {
 			if (ROOM_OWNER(INST_LOCATION(inst))) {
@@ -1634,7 +1634,7 @@ void do_instance_info(char_data *ch, char *argument) {
 			else {
 				*buf = '\0';
 			}
-			msg_to_char(ch, "Location: [%d] %s%s%s\r\n", GET_ROOM_VNUM(INST_LOCATION(inst)), get_room_name(INST_LOCATION(inst), FALSE), coord_display_room(ch, INST_LOCATION(inst), FALSE), buf);
+			build_page_display(ch, "Location: [%d] %s%s%s", GET_ROOM_VNUM(INST_LOCATION(inst)), get_room_name(INST_LOCATION(inst), FALSE), coord_display_room(ch, INST_LOCATION(inst), FALSE), buf);
 		}
 		if (INST_FAKE_LOC(inst) && INST_FAKE_LOC(inst) != INST_LOCATION(inst)) {
 			if (ROOM_OWNER(INST_FAKE_LOC(inst))) {
@@ -1643,44 +1643,46 @@ void do_instance_info(char_data *ch, char *argument) {
 			else {
 				*buf = '\0';
 			}
-			msg_to_char(ch, "Fake Location: [%d] %s%s%s\r\n", GET_ROOM_VNUM(INST_FAKE_LOC(inst)), get_room_name(INST_FAKE_LOC(inst), FALSE), coord_display_room(ch, INST_FAKE_LOC(inst), FALSE), buf);
+			build_page_display(ch, "Fake Location: [%d] %s%s%s", GET_ROOM_VNUM(INST_FAKE_LOC(inst)), get_room_name(INST_FAKE_LOC(inst), FALSE), coord_display_room(ch, INST_FAKE_LOC(inst), FALSE), buf);
 		}
 		
 		if (INST_START(inst)) {
-			msg_to_char(ch, "First room: [%d] %s\r\n", GET_ROOM_VNUM(INST_START(inst)), get_room_name(INST_START(inst), FALSE));
+			build_page_display(ch, "First room: [%d] %s", GET_ROOM_VNUM(INST_START(inst)), get_room_name(INST_START(inst), FALSE));
 		}
 		
 		if (INST_LEVEL(inst) > 0) {
-			msg_to_char(ch, "Level: %d\r\n", INST_LEVEL(inst));
+			build_page_display(ch, "Level: %d", INST_LEVEL(inst));
 		}
 		else {
-			msg_to_char(ch, "Level: unscaled\r\n");
+			build_page_display(ch, "Level: unscaled");
 		}
 		
 		sprintbit(INST_FLAGS(inst), instance_flags, buf, TRUE);
-		msg_to_char(ch, "Flags: %s\r\n", buf);
+		build_page_display(ch, "Flags: %s", buf);
 		
-		msg_to_char(ch, "Created: %-24.24s\r\n", (char *) asctime(localtime(&INST_CREATED(inst))));
+		build_page_display(ch, "Created: %-24.24s", (char *) asctime(localtime(&INST_CREATED(inst))));
 		if (INST_LAST_RESET(inst) != INST_CREATED(inst) && INST_LAST_RESET(inst) > 0) {
-			msg_to_char(ch, "Last reset: %-24.24s\r\n", (char *) asctime(localtime(&INST_LAST_RESET(inst))));
+			build_page_display(ch, "Last reset: %-24.24s", (char *) asctime(localtime(&INST_LAST_RESET(inst))));
 		}
 		
 		age_minutes = (int)(time(0) - INST_AGE_TIMESTAMP(inst)) / SECS_PER_REAL_MIN;
-		msg_to_char(ch, "Instance age: %s (%d minute%s)\r\n", simple_time_since(INST_AGE_TIMESTAMP(inst)), age_minutes, PLURAL(age_minutes));
+		build_page_display(ch, "Instance age: %s (%d minute%s)", simple_time_since(INST_AGE_TIMESTAMP(inst)), age_minutes, PLURAL(age_minutes));
 		
 		if (INST_DIR(inst) != NO_DIR) {
-			msg_to_char(ch, "Facing: %s\r\n", dirs[INST_DIR(inst)]);
+			build_page_display(ch, "Facing: %s", dirs[INST_DIR(inst)]);
 		}
 		if (INST_ROTATION(inst) != NO_DIR && IS_SET(GET_ADV_FLAGS(INST_ADVENTURE(inst)), ADV_ROTATABLE)) {
-			msg_to_char(ch, "Rotation: %s\r\n", dirs[INST_ROTATION(inst)]);
+			build_page_display(ch, "Rotation: %s", dirs[INST_ROTATION(inst)]);
 		}
 		
 		if (INST_MOB_COUNTS(inst)) {
-			msg_to_char(ch, "Mob counts:\r\n");
+			build_page_display(ch, "Mob counts:");
 			HASH_ITER(hh, INST_MOB_COUNTS(inst), mc, next_mc) {
-				msg_to_char(ch, "%3d %s\r\n", mc->count, skip_filler(get_mob_name_by_proto(mc->vnum, FALSE)));
+				build_page_display_col(ch, 5, FALSE, "%3dx %s", mc->count, skip_filler(get_mob_name_by_proto(mc->vnum, FALSE)));
 			}
 		}
+		
+		send_page_display(ch);
 	}
 	else {
 		msg_to_char(ch, "Invalid instance number %d.\r\n", atoi(argument));
