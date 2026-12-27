@@ -1278,7 +1278,13 @@ if %actor.on_quest(16618)%
 end
 %send% %actor% You dress ~%target% with @%self%.
 %echoaround% %actor% ~%actor% dresses ~%target% with @%self%.
+*
 %morph% %target% %morphnum%
+set dressup_time %timestamp%
+remote dressup_time %target.id%
+nop %target.remove_mob_flag(SPAWNED)%
+attach 16663 %target.id%
+*
 %quest% %actor% trigger %questnum%
 if %actor.quest_finished(%questnum%)%
   %quest% %actor% finish %questnum%
