@@ -4898,6 +4898,7 @@ while %mini_list%
   if !%actor.has_minipet(%vnum%)%
     nop %actor.add_minipet(%vnum%)%
     %send% %actor% You gain '%_mob.name(%vnum%)%' as a minipet. Use the minipets command to summon it.
+    %echoaround% %actor% ~%actor% blows @%self% and gains %_mob.name(%vnum%)% as a minipet!
     set mini_list 0
     set any 1
   else
