@@ -644,11 +644,11 @@ if !(%valid_tree_types% ~= %tree_type%)
   halt
 end
 * chances of success: each entry should end in a colon
-set 30_percent_sects 4: 26: 71: 10562: 10563:
-set 40_percent_sects 72: 79: 89: 210: 220: 221: 224: 232: 45: 54: 602: 612: 10564:
+set 30_percent_sects 4: 26: 71: 104: 145: 154: 10562: 10563:
+set 40_percent_sects 72: 79: 80: 81: 89: 210: 220: 221: 224: 232: 45: 54: 602: 612: 10564:
 set 50_percent_sects 603: 613:
 set 60_percent_sects 604: 614: 10565:
-set 100_percent_sects 16698: 16699:
+set 100_percent_sects 617: 618: 16698: 16699: 11989: 11990: 11991:
 set compare %winter_holiday_sect_check%:
 if %30_percent_sects% ~= %compare%
   set chance 30
