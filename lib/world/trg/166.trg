@@ -590,7 +590,7 @@ end
 ~
 #16609
 xmas tree replacer~
-0 e 1 36
+0 e 1 46
 L c 120
 L c 122
 L c 128
@@ -608,7 +608,12 @@ L h 54
 L h 71
 L h 72
 L h 79
+L h 80
+L h 81
 L h 89
+L h 104
+L h 145
+L h 154
 L h 210
 L h 220
 L h 221
@@ -620,10 +625,15 @@ L h 604
 L h 612
 L h 613
 L h 614
+L h 617
+L h 618
 L h 10562
 L h 10563
 L h 10564
 L h 10565
+L h 11989
+L h 11990
+L h 11991
 L h 16698
 L h 16699
 L t 16607
@@ -4844,6 +4854,60 @@ else
   %echo% &&POops!&&0 ~%targ% %cmd%
 end
 nop %self.remove_mob_flag(NO-ATTACK)%
+~
+#16689
+Winter Wonderland: Bonus mini-pet from full event list~
+1 c 2 25
+L b 10706
+L b 10709
+L b 10723
+L b 10724
+L b 10725
+L b 10726
+L b 16653
+L b 16654
+L b 16655
+L b 16656
+L b 16657
+L b 16658
+L b 16664
+L b 16665
+L b 16666
+L b 16667
+L b 16668
+L b 16669
+L b 16670
+L b 16671
+L b 16672
+L b 16679
+L b 16681
+L b 16684
+L b 16685
+use~
+* grants a holiday minipet the player doesn't yet have
+set mini_list 10706 10709 10723 10724 10725 10726 16653 16654 16655 16656 16657 16658 16666 16667 16668 16669 16670 16671 16672 16664 16665 16679 16681 16684 16685
+*
+if %actor.obj_target(%arg.argument1%)% != %self%
+  return 0
+  halt
+end
+*
+set any 0
+while %mini_list%
+  set vnum %mini_list.car%
+  if !%actor.has_minipet(%vnum%)%
+    nop %actor.add_minipet(%vnum%)%
+    %send% %actor% You gain '%_mob.name(%vnum%)%' as a minipet. Use the minipets command to summon it.
+    set mini_list 0
+    set any 1
+  else
+    set mini_list %mini_list.cdr%
+  end
+done
+if !%any%
+  %send% %actor% You already have all the minipets @%self% can grant! It vanishes with a puff of snow.
+end
+%purge% %self%
 ~
 #16690
 feed the vortex~
