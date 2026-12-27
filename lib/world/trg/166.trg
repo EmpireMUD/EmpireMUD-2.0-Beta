@@ -1207,12 +1207,13 @@ end
 ~
 #16618
 winter dress up~
-1 c 2 12
+1 c 2 13
 L b 223
 L b 10501
 L b 11401
 L b 11448
 L b 18885
+L f 16663
 L s 16617
 L s 16618
 L s 16619
@@ -3540,6 +3541,21 @@ if %time_check% > 0 && %timestamp% - %time_check% > 950400
   %send% %actor% The winds of winter blow away, right out of your inevntory!
   %purge% %self%
   halt
+end
+~
+#16663
+Winter Wonderland: Dress-up reindeer/elf persistence~
+0 ab 5 1
+L f 16663
+~
+* eventually puts the SPAWNED flag back on the mob and removes the dressup
+if (%timestamp% - %self.var(dressup_time,%timestamp%)%) > 259200
+  if %self.morph%
+    %morph% %self% normal
+    %echo% ~%self% shakes off the holiday costume.
+  end
+  nop %self.add_mob_flag(SPAWNED)%
+  detach 16663 %self.id%
 end
 ~
 #16666
