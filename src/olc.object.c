@@ -1926,6 +1926,10 @@ void save_olc_object(descriptor_data *desc) {
 	if (GET_OBJ_TIMER(proto) != old_timer) {
 		ensure_storage_timers(vnum);
 		
+		HASH_ITER(hh, empire_table, emp, next_emp) {
+			ensure_warehouse_storage_timers(emp, vnum);
+		}
+		
 		// update objs in home storage
 		DL_FOREACH2(player_character_list, chiter, next_plr) {
 			ensure_home_storage_timers(chiter, vnum);

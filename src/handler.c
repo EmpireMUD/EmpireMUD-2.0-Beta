@@ -11618,7 +11618,7 @@ void ensure_home_storage_timers(char_data *ch, any_vnum only_vnum) {
 	obj_data *proto;
 	struct empire_unique_storage *eus;
 	
-	if (!ch || IS_NPC(ch) || !config_get_bool("decay_in_storage")) {
+	if (!ch || IS_NPC(ch) || !config_get_bool("decay_in_storage_home")) {
 		return;
 	}
 	
@@ -11658,10 +11658,8 @@ void ensure_home_storage_timers(char_data *ch, any_vnum only_vnum) {
 void ensure_storage_timers(any_vnum only_vnum) {
 	int timed;
 	empire_data *emp, *next_emp;
-	obj_data *proto;
 	struct empire_island *isle, *next_isle;
 	struct empire_storage_data *store, *next_store;
-	struct empire_unique_storage *eus;
 	
 	if (!config_get_bool("decay_in_storage")) {
 		return;
@@ -11698,35 +11696,6 @@ void ensure_storage_timers(any_vnum only_vnum) {
 				}
 			}
 		}
-		
-		// unique storage
-		DL_FOREACH(EMPIRE_UNIQUE_STORAGE(emp), eus) {
-			if (!eus->obj || (only_vnum != NOTHING && GET_OBJ_VNUM(eus->obj) != only_vnum) || !(proto = obj_proto(GET_OBJ_VNUM(eus->obj)))) {
-				continue;
-			}
-		
-			timed = count_storage_timers(eus->timers);
-	
-			// check too many/too few timers
-			if (GET_OBJ_TIMER(proto) > 0 && timed < eus->amount) {
-				// timers missing?
-				add_storage_timer(&eus->timers, GET_OBJ_TIMER(proto), eus->amount - timed);
-				EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
-			}
-			else if (GET_OBJ_TIMER(proto) <= 0 && timed > 0) {
-				// has timers but shouldn't ???
-				free_storage_timers(&eus->timers);
-				EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
-			}
-		
-			// ensure sort
-			DL_SORT(eus->timers, sort_storage_timers);
-		
-			// and check caps (after sorting)
-			if (GET_OBJ_TIMER(proto) > 0) {
-				ensure_max_storage_timer(&eus->timers, GET_OBJ_TIMER(proto));
-			}
-		}
 	}
 }
 
@@ -11759,6 +11728,52 @@ bool ensure_max_storage_timer(struct storage_timer **list, int max_timer) {
 	}
 	
 	return FALSE;	// found no overages
+}
+
+
+/**
+* Ensures all empires have the correct timers for their warehouse storage.
+*
+* @param empire_data *emp The empire to ensure storage timers for (required).
+* @param obj_vnum only_vnum Optional: Only audit one type of thing (may be NOTHING to do all objects).
+*/
+void ensure_warehouse_storage_timers(empire_data *emp, any_vnum only_vnum) {
+	int timed;
+	obj_data *proto;
+	struct empire_unique_storage *eus;
+	
+	if (!config_get_bool("decay_in_storage_warehouse")) {
+		return;
+	}
+	
+	// unique storage
+	DL_FOREACH(EMPIRE_UNIQUE_STORAGE(emp), eus) {
+		if (!eus->obj || (only_vnum != NOTHING && GET_OBJ_VNUM(eus->obj) != only_vnum) || !(proto = obj_proto(GET_OBJ_VNUM(eus->obj)))) {
+			continue;
+		}
+		
+		timed = count_storage_timers(eus->timers);
+		
+		// check too many/too few timers
+		if (GET_OBJ_TIMER(proto) > 0 && timed < eus->amount) {
+			// timers missing?
+			add_storage_timer(&eus->timers, GET_OBJ_TIMER(proto), eus->amount - timed);
+			EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
+		}
+		else if (GET_OBJ_TIMER(proto) <= 0 && timed > 0) {
+			// has timers but shouldn't ???
+			free_storage_timers(&eus->timers);
+			EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
+		}
+		
+		// ensure sort
+		DL_SORT(eus->timers, sort_storage_timers);
+		
+		// and check caps (after sorting)
+		if (GET_OBJ_TIMER(proto) > 0) {
+			ensure_max_storage_timer(&eus->timers, GET_OBJ_TIMER(proto));
+		}
+	}
 }
 
 

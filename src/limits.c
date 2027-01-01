@@ -2285,7 +2285,8 @@ INTERACTION_FUNC(decay_in_storage_interact) {
 * To be called every game hour in order to check stored items for expiration
 * timers.
 *
-* Can be configured off with the empire config "decay_in_storage".
+* Can be configured off with the empire configs "decay_in_storage" and
+* "decay_in_storage_warehouse".
 */
 void check_empire_storage_timers(void) {
 	bool counted;
@@ -2298,144 +2299,145 @@ void check_empire_storage_timers(void) {
 	struct shipping_data *shipd, *next_shipd;
 	struct storage_timer *st, *next_st;
 	
-	if (!config_get_bool("decay_in_storage")) {
-		return;
-	}
-	
 	// all empires
 	HASH_ITER(hh, empire_table, emp, next_emp) {
 		// store this in case decay_in_storage_interact is called
 		decay_in_storage_empire = emp;
 		
-		// each island
-		HASH_ITER(hh, EMPIRE_ISLANDS(emp), isle, next_isle) {
-			// store this in case decay_in_storage_interact is called
-			decay_in_storage_isle = isle->island;
-			
-			// each storage on the island
-			HASH_ITER(hh, isle->store, store, next_store) {
-				if ((proto = store->proto)) {
-					if (OBJ_FLAGGED(proto, OBJ_NO_DECAY_IN_STORAGE)) {
-						continue;	// skip: no decay in storage
+		// basic storage
+		if (config_get_bool("decay_in_storage")) {
+			// each island
+			HASH_ITER(hh, EMPIRE_ISLANDS(emp), isle, next_isle) {
+				// store this in case decay_in_storage_interact is called
+				decay_in_storage_isle = isle->island;
+				
+				// each storage on the island
+				HASH_ITER(hh, isle->store, store, next_store) {
+					if ((proto = store->proto)) {
+						if (OBJ_FLAGGED(proto, OBJ_NO_DECAY_IN_STORAGE)) {
+							continue;	// skip: no decay in storage
+						}
+						else if (OBJ_FLAGGED(proto, OBJ_LONG_TIMER_IN_STORAGE) && number(0, 2)) {
+							continue;	// skip (66% chance: long timer in storage)
+						}
 					}
-					else if (OBJ_FLAGGED(proto, OBJ_LONG_TIMER_IN_STORAGE) && number(0, 2)) {
-						continue;	// skip (66% chance: long timer in storage)
-					}
-				}
-				DL_FOREACH_SAFE(store->timers, st, next_st) {
-					EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
-					--st->timer;
-					
-					if (st->timer <= 0) {
-						// time to go
-						if (proto) {
-							if (prototype_has_timer_trigger(proto)) {
-								// has a timer trigger
-								run_timer_triggers_on_decaying_storage(emp, isle, proto, st->amount);
-							}
-							else if (has_interaction(GET_OBJ_INTERACTIONS(proto), INTERACT_DECAYS_TO)) {
-								for (iter = 0; iter < st->amount; ++iter) {
-									run_interactions(NULL, GET_OBJ_INTERACTIONS(proto), INTERACT_DECAYS_TO, NULL, NULL, NULL, NULL, decay_in_storage_interact);
+					DL_FOREACH_SAFE(store->timers, st, next_st) {
+						EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
+						--st->timer;
+						
+						if (st->timer <= 0) {
+							// time to go
+							if (proto) {
+								if (prototype_has_timer_trigger(proto)) {
+									// has a timer trigger
+									run_timer_triggers_on_decaying_storage(emp, isle, proto, st->amount);
+								}
+								else if (has_interaction(GET_OBJ_INTERACTIONS(proto), INTERACT_DECAYS_TO)) {
+									for (iter = 0; iter < st->amount; ++iter) {
+										run_interactions(NULL, GET_OBJ_INTERACTIONS(proto), INTERACT_DECAYS_TO, NULL, NULL, NULL, NULL, decay_in_storage_interact);
+									}
 								}
 							}
-						}
-						
-						// remove
-						store->amount = MAX(0, store->amount - st->amount);
-						
-						// progress loss
-						et_get_obj(emp, store->proto, -st->amount, store->amount);
-						
-						// free
-						DL_DELETE(store->timers, st);
-						free(st);
-						
-						// delete storage if needed
-						if (store->amount == 0 && store->keep == EMPIRE_ATTRIBUTE(emp, EATT_DEFAULT_KEEP)) {
-							HASH_DEL(isle->store, store);
-							free_empire_storage_data(store);
-							store = NULL;
-							break;	// must break out of store->timers as store is gone
+							
+							// remove
+							store->amount = MAX(0, store->amount - st->amount);
+							
+							// progress loss
+							et_get_obj(emp, store->proto, -st->amount, store->amount);
+							
+							// free
+							DL_DELETE(store->timers, st);
+							free(st);
+							
+							// delete storage if needed
+							if (store->amount == 0 && store->keep == EMPIRE_ATTRIBUTE(emp, EATT_DEFAULT_KEEP)) {
+								HASH_DEL(isle->store, store);
+								free_empire_storage_data(store);
+								store = NULL;
+								break;	// must break out of store->timers as store is gone
+							}
 						}
 					}
+					// do no work here: store may have been deleted; let it loop instead
 				}
-				// do no work here: store may have been deleted; let it loop instead
 			}
 		}
 		
 		// unique storage
-		DL_FOREACH_SAFE(EMPIRE_UNIQUE_STORAGE(emp), eus, next_eus) {
-			DL_FOREACH_SAFE(eus->timers, st, next_st) {
-				if (eus->obj) {
-					if (OBJ_FLAGGED(eus->obj, OBJ_NO_DECAY_IN_STORAGE)) {
+		if (config_get_bool("decay_in_storage_warehouse")) {
+			DL_FOREACH_SAFE(EMPIRE_UNIQUE_STORAGE(emp), eus, next_eus) {
+				DL_FOREACH_SAFE(eus->timers, st, next_st) {
+					if (eus->obj) {
+						if (OBJ_FLAGGED(eus->obj, OBJ_NO_DECAY_IN_STORAGE)) {
+							continue;	// skip: no decay in storage
+						}
+						else if (OBJ_FLAGGED(eus->obj, OBJ_LONG_TIMER_IN_STORAGE) && number(0, 2)) {
+							continue;	// entirely (66% chance: long timer in storage)
+						}
+					}
+					EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
+					--st->timer;
+					
+					if (st->timer <= 0) {
+						counted = FALSE;
+						
+						// time to go
+						if (eus->obj) {
+							decay_in_storage_isle = eus->island;
+							if (SCRIPT_CHECK(eus->obj, OTRIG_TIMER) || IS_DRINK_CONTAINER(eus->obj)) {
+								// has a timer trigger
+								counted = run_timer_triggers_on_decaying_warehouse(emp, eus, st->amount);
+							}
+							else if (has_interaction(GET_OBJ_INTERACTIONS(eus->obj), INTERACT_DECAYS_TO)) {
+								for (iter = 0; iter < st->amount; ++iter) {
+									run_interactions(NULL, GET_OBJ_INTERACTIONS(eus->obj), INTERACT_DECAYS_TO, NULL, NULL, NULL, NULL, decay_in_storage_interact);
+								}
+							}
+						}
+						
+						// remove amount if triggers didn't
+						if (!counted) {
+							eus->amount = MAX(0, eus->amount - st->amount);
+						}
+						
+						// remove this set of timers
+						DL_DELETE(eus->timers, st);
+						free(st);
+						
+						// delete storage if needed
+						if (eus->amount <= 0 || !eus->obj) {
+							DL_DELETE(EMPIRE_UNIQUE_STORAGE(emp), eus);
+							free_empire_unique_storage(eus);
+							break;	// must break out as eus is gone
+						}
+					}
+				}
+				// do no work here: eus may have been deleted; let it loop instead
+			}
+			
+			// shipping
+			DL_FOREACH_SAFE(EMPIRE_SHIPPING_LIST(emp), shipd, next_shipd) {
+				if ((proto = obj_proto(shipd->vnum))) {
+					if (OBJ_FLAGGED(proto, OBJ_NO_DECAY_IN_STORAGE)) {
 						continue;	// skip: no decay in storage
 					}
-					else if (OBJ_FLAGGED(eus->obj, OBJ_LONG_TIMER_IN_STORAGE) && number(0, 2)) {
+					else if (OBJ_FLAGGED(proto, OBJ_LONG_TIMER_IN_STORAGE) && number(0, 2)) {
 						continue;	// entirely (66% chance: long timer in storage)
 					}
 				}
-				EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
-				--st->timer;
-				
-				if (st->timer <= 0) {
-					counted = FALSE;
+				DL_FOREACH_SAFE(shipd->timers, st, next_st) {
+					EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
+					--st->timer;
 					
-					// time to go
-					if (eus->obj) {
-						decay_in_storage_isle = eus->island;
-						if (SCRIPT_CHECK(eus->obj, OTRIG_TIMER) || IS_DRINK_CONTAINER(eus->obj)) {
-							// has a timer trigger
-							counted = run_timer_triggers_on_decaying_warehouse(emp, eus, st->amount);
-						}
-						else if (has_interaction(GET_OBJ_INTERACTIONS(eus->obj), INTERACT_DECAYS_TO)) {
-							for (iter = 0; iter < st->amount; ++iter) {
-								run_interactions(NULL, GET_OBJ_INTERACTIONS(eus->obj), INTERACT_DECAYS_TO, NULL, NULL, NULL, NULL, decay_in_storage_interact);
-							}
-						}
+					// items that decay in shipping are just list
+					if (st->timer <= 0) {
+						shipd->amount = MAX(0, shipd->amount - st->amount);
+						DL_DELETE(shipd->timers, st);
+						free(st);
 					}
 					
-					// remove amount if triggers didn't
-					if (!counted) {
-						eus->amount = MAX(0, eus->amount - st->amount);
-					}
-					
-					// remove this set of timers
-					DL_DELETE(eus->timers, st);
-					free(st);
-					
-					// delete storage if needed
-					if (eus->amount <= 0 || !eus->obj) {
-						DL_DELETE(EMPIRE_UNIQUE_STORAGE(emp), eus);
-						free_empire_unique_storage(eus);
-						break;	// must break out as eus is gone
-					}
+					// do not remove shipping entry: it will remove itself when done with the ship
 				}
-			}
-			// do no work here: eus may have been deleted; let it loop instead
-		}
-		
-		// shipping
-		DL_FOREACH_SAFE(EMPIRE_SHIPPING_LIST(emp), shipd, next_shipd) {
-			if ((proto = obj_proto(shipd->vnum))) {
-				if (OBJ_FLAGGED(proto, OBJ_NO_DECAY_IN_STORAGE)) {
-					continue;	// skip: no decay in storage
-				}
-				else if (OBJ_FLAGGED(proto, OBJ_LONG_TIMER_IN_STORAGE) && number(0, 2)) {
-					continue;	// entirely (66% chance: long timer in storage)
-				}
-			}
-			DL_FOREACH_SAFE(shipd->timers, st, next_st) {
-				EMPIRE_NEEDS_STORAGE_SAVE(emp) = TRUE;
-				--st->timer;
-				
-				// items that decay in shipping are just list
-				if (st->timer <= 0) {
-					shipd->amount = MAX(0, shipd->amount - st->amount);
-					DL_DELETE(shipd->timers, st);
-					free(st);
-				}
-				
-				// do not remove shipping entry: it will remove itself when done with the ship
 			}
 		}
 	}
@@ -2451,7 +2453,7 @@ void check_empire_storage_timers(void) {
 * only operates on in-game characters: just like inventory, home items do not
 * tick down while offline.
 *
-* Can be configured off with the empire config "decay_in_storage".
+* Can be configured off with the empire config "decay_in_storage_home".
 *
 * @param char_data *ch The player.
 */
@@ -2462,7 +2464,7 @@ void check_home_storage_timers(char_data *ch) {
 	struct empire_unique_storage *eus, *next_eus;
 	struct storage_timer *st, *next_st;
 	
-	if (!ch || IS_NPC(ch) || !config_get_bool("decay_in_storage")) {
+	if (!ch || IS_NPC(ch) || !config_get_bool("decay_in_storage_home")) {
 		return;	// no work
 	}
 	

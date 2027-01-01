@@ -251,7 +251,7 @@ void mudstats_configs(char_data *ch, char *argument) {
 	build_page_display(ch, "Cities: %d minutes to establish, %d tiles apart (%d for allies)", config_get_int("minutes_to_full_city"), config_get_int("min_distance_between_cities"), config_get_int("min_distance_between_ally_cities"));
 	
 	// storage
-	build_page_display(ch, "Storage: %s", config_get_bool("decay_in_storage") ? "items decay" : "no decay");
+	build_page_display(ch, "Basic storage: %s, Warehouse storage: %s, Home storage: %s", (config_get_bool("decay_in_storage") ? "items decay" : "no decay"), (config_get_bool("decay_in_storage_warehouse") ? "items decay" : "no decay"), (config_get_bool("decay_in_storage_home") ? "items decay" : "no decay"));
 	
 	// workforce
 	build_page_display(ch, "Workforce: %d cap per member, %d minimum cap per island, %d tile range", config_get_int("max_chore_resource_per_member"), config_get_int("max_chore_resource_over_total"), config_get_int("chore_distance"));

@@ -48,6 +48,7 @@
 
 // external funcs
 void ensure_storage_timers(any_vnum only_vnum);
+void ensure_warehouse_storage_timers(empire_data *emp, any_vnum only_vnum);
 void ensure_home_storage_timers(char_data *ch, any_vnum only_vnum);
 void set_inherent_ptech(int ptech);
 
@@ -1029,14 +1030,25 @@ CONFIG_HANDLER(config_edit_autostore_time) {
 // ensures everything has a timer if needed
 CONFIG_HANDLER(config_edit_decay_in_storage) {
 	bool old = config_get_bool("decay_in_storage");
+	bool old_home = config_get_bool("decay_in_storage_home");
+	bool old_warehouse = config_get_bool("decay_in_storage_warehouse");
 	char_data *chiter;
+	empire_data *empiter, *next_emp;
 	
 	// pass thru first...
 	config_edit_bool(ch, config, argument);
 	
 	if (config_get_bool("decay_in_storage") && config_get_bool("decay_in_storage") != old) {
 		ensure_storage_timers(NOTHING);
-		
+	}
+	
+	if (config_get_bool("decay_in_storage_warehouse") && config_get_bool("decay_in_storage_warehouse") != old_warehouse) {
+		HASH_ITER(hh, empire_table, empiter, next_emp) {
+			ensure_warehouse_storage_timers(empiter, NOTHING);
+		}
+	}
+	
+	if (config_get_bool("decay_in_storage_home") && config_get_bool("decay_in_storage_home") != old_home) {
 		// update objs in home storage
 		DL_FOREACH2(player_character_list, chiter, next_plr) {
 			ensure_home_storage_timers(chiter, NOTHING);
@@ -1906,6 +1918,10 @@ void init_config_system(void) {
 	// empire
 	init_config(CONFIG_EMPIRE, "decay_in_storage", CONFTYPE_BOOL, "stored items still count down their decay timers");
 		init_config_custom("decay_in_storage", config_show_bool, config_edit_decay_in_storage, NULL);
+	init_config(CONFIG_EMPIRE, "decay_in_storage_home", CONFTYPE_BOOL, "items in home storage still count down decay timers");
+		init_config_custom("decay_in_storage_home", config_show_bool, config_edit_decay_in_storage, NULL);
+	init_config(CONFIG_EMPIRE, "decay_in_storage_warehouse", CONFTYPE_BOOL, "items in warehouses still count down decay timers");
+		init_config_custom("decay_in_storage_warehouse", config_show_bool, config_edit_decay_in_storage, NULL);	
 	init_config(CONFIG_EMPIRE, "homeless_citizen_speed", CONFTYPE_INT, "tiles of movement per real minute, for migrating homeless");
 	init_config(CONFIG_PLAYERS, "immortal_empire_default_flags", CONFTYPE_BITVECTOR, "flags automatically set on new immortal empires");
 		init_config_custom("immortal_empire_default_flags", config_show_bitvector, config_edit_bitvector, empire_admin_flags);

@@ -537,6 +537,8 @@ void boot_db(void) {
 * rooms (because rooms have sectors).
 */
 void boot_world(void) {
+	empire_data *emp_iter, *next_emp;
+	
 	// DB_BOOT_x search: boot new types in this function
 	// TODO: could load them sequentially fromm the array (need to order the array)
 	
@@ -648,6 +650,9 @@ void boot_world(void) {
 	log("Loading empire storage and logs.");
 	load_empire_storage();
 	ensure_storage_timers(NOTHING);
+	HASH_ITER(hh, empire_table, emp_iter, next_emp) {
+		ensure_warehouse_storage_timers(emp_iter, NOTHING);
+	}
 	clean_empire_logs();
 	
 	log("Loading daily quest cycles.");
